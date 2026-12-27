@@ -124,6 +124,17 @@ body:before{content:"";position:fixed;z-index:100;top:0;right:0;width:var(--scro
 @media(max-width:480px){.choice-options{grid-template-columns:1fr}.choice-option:last-child{grid-column:auto}.choice-display{min-height:300px}.choice-display-copy{right:18px;left:18px;bottom:20px}}
 @media(prefers-reduced-motion:reduce){.orrery-marquee div{animation:none}.choice-option{transition:none}}
 
+
+/* Warm cursor spotlight — pointer-following glow, without 3D movement */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ body:after{
+  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;
+  background:radial-gradient(280px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(220,177,125,.24),rgba(220,177,125,.09) 38%,transparent 72%);
+  mix-blend-mode:soft-light;transition:opacity .22s ease;
+ }
+ body.pointer-light-on:after{opacity:1}
+}
+
 </style>
 </head>
 <body>
@@ -240,6 +251,29 @@ document.getElementById("year").textContent=new Date().getFullYear();render();re
    btn.classList.remove('is-added');void btn.offsetWidth;btn.classList.add('is-added');
    setTimeout(()=>btn.classList.remove('is-added'),450);
  },true);
+})();
+</script>
+
+
+<script>
+/* Cursor light follows the mouse like a soft moving spotlight */
+(()=> {
+ const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!finePointer||reduce)return;
+ let frame=0,lastX=0,lastY=0;
+ const paint=()=>{
+  document.body.style.setProperty('--pointer-x',lastX+'px');
+  document.body.style.setProperty('--pointer-y',lastY+'px');
+  document.body.classList.add('pointer-light-on');
+  frame=0;
+ };
+ addEventListener('pointermove',e=>{
+  lastX=e.clientX;lastY=e.clientY;
+  if(!frame)frame=requestAnimationFrame(paint);
+ },{passive:true});
+ addEventListener('pointerleave',()=>document.body.classList.remove('pointer-light-on'),{passive:true});
+ addEventListener('pointerenter',()=>document.body.classList.add('pointer-light-on'),{passive:true});
 })();
 </script>
 
