@@ -94,6 +94,36 @@ body:before{content:"";position:fixed;z-index:100;top:0;right:0;width:var(--scro
  .cta:before,.cart:before,.add:before{display:none}
 }
 
+
+/* ORRERY-INSPIRED STORY EXPERIENCE */
+.story-choice{padding:76px 7vw;background:#211510;color:#f7f0e8;position:relative;overflow:hidden}
+.story-choice:before{content:"";position:absolute;width:38vw;height:38vw;border:1px solid #ffffff12;border-radius:50%;left:-13vw;top:-18vw;pointer-events:none}
+.choice-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px;position:relative}
+.choice-top h2{font-size:clamp(30px,4vw,52px);line-height:1.2;margin:12px 0 0;max-width:600px}
+.choice-top p{color:#c7b7a6;font-size:13px;line-height:2;max-width:310px;margin:0}
+.choice-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:18px;position:relative}
+.choice-options{display:grid;gap:10px;align-content:start}
+.choice-option{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right;padding:20px 21px;background:#ffffff08;border:1px solid #ffffff24;color:#f7f0e8;cursor:pointer;transition:.3s}
+.choice-option span{font-size:14px;font-weight:bold}
+.choice-option small{display:block;color:#b9a896;font-size:10px;margin-top:6px}
+.choice-option b{font:12px Arial;color:#bd9870}
+.choice-option:hover,.choice-option.active{background:#bd9870;color:#211510;border-color:#bd9870;transform:translateX(-4px)}
+.choice-option:hover small,.choice-option.active small{color:#483326}
+.choice-display{min-height:390px;position:relative;overflow:hidden;background:#604a38 url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=90') center 30%/cover;transition:background-image .3s}
+.choice-display:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#170e0bdc 0%,transparent 75%)}
+.choice-display-copy{position:absolute;right:28px;bottom:27px;left:28px;z-index:1}
+.choice-display-copy small{font:10px Arial;letter-spacing:3px;color:#d8b994}
+.choice-display-copy h3{font-size:clamp(25px,3vw,38px);margin:10px 0}
+.choice-display-copy p{max-width:430px;color:#e2d4c5;font-size:12px;line-height:1.9;margin:0}
+.choice-display-copy a{display:inline-block;margin-top:17px;color:#fff;text-decoration:none;border-bottom:1px solid #bd9870;padding-bottom:5px;font-size:12px}
+.orrery-marquee{overflow:hidden;background:#bd9870;color:#241711;padding:13px 0;white-space:nowrap}
+.orrery-marquee div{width:max-content;display:flex;gap:34px;animation:marqueeSlide 28s linear infinite;font:11px Arial;letter-spacing:3px}
+.orrery-marquee span:after{content:"✳";margin-inline-start:34px}
+@keyframes marqueeSlide{to{transform:translateX(50%)}}
+@media(max-width:800px){.story-choice{padding:55px 5vw}.choice-top{display:block}.choice-top p{margin-top:14px}.choice-layout{grid-template-columns:1fr}.choice-options{grid-template-columns:1fr 1fr}.choice-option{padding:14px}.choice-option:last-child{grid-column:1/-1}.choice-display{min-height:350px}}
+@media(max-width:480px){.choice-options{grid-template-columns:1fr}.choice-option:last-child{grid-column:auto}.choice-display{min-height:300px}.choice-display-copy{right:18px;left:18px;bottom:20px}}
+@media(prefers-reduced-motion:reduce){.orrery-marquee div{animation:none}.choice-option{transition:none}}
+
 </style>
 </head>
 <body>
@@ -103,6 +133,21 @@ body:before{content:"";position:fixed;z-index:100;top:0;right:0;width:var(--scro
 <section class="hero"><div class="hero-copy"><div class="kicker">ELGABLAWY / EVERYDAY ESSENTIALS</div><h1>ستايل بسيط.<br>حضور مختلف.</h1><p>قطع كاجوال تختارها على مزاجك، وتلبسها بطريقتك. اكتشف اختيارات الجبلاوي وخلي التفاصيل تتكلم.</p><a class="cta" href="#shop">اكتشف التشكيلة <span>←</span></a></div><div class="hero-art" role="img" aria-label="إطلالة كاجوال من تشكيلة الجبلاوي"><div class="hero-stamp">THE EVERYDAY EDIT · ELGABLAWY</div></div></section>
 <section class="intro" id="categories"><div class="kicker">THE COLLECTION</div><h2>اختار ستايلك</h2><p>تصفح الأقسام واكتشف القطع اللي تناسب ذوقك.</p></section>
 <div class="categories"><a class="category" href="#shop" data-category="رجالي"><span>رجالي<small>MEN'S EDITION</small></span></a><a class="category" href="#shop" data-category="حريمي"><span>حريمي<small>WOMEN'S EDITION</small></span></a><a class="category" href="#shop" data-category="إكسسوارات"><span>إكسسوارات<small>THE FINISHING TOUCH</small></span></a></div>
+
+<div class="orrery-marquee" aria-hidden="true"><div><span>ELGABLAWY EVERYDAY EDITION</span><span>FIND YOUR OWN STYLE</span><span>CASUAL, YOUR WAY</span><span>ELGABLAWY EVERYDAY EDITION</span><span>FIND YOUR OWN STYLE</span><span>CASUAL, YOUR WAY</span></div></div>
+<section class="story-choice" id="find-style">
+ <div class="choice-top"><div><div class="kicker">FIND YOUR EVERYDAY LOOK</div><h2>كل يوم له ستايل.<br>إنت تختار الحكاية.</h2></div><p>مش لازم تحتار وسط الاختيارات. اختار المناسبة، وشوف الاتجاه اللي ممكن تبدأ منه إطلالتك.</p></div>
+ <div class="choice-layout">
+  <div class="choice-options" role="group" aria-label="اختار ستايلك">
+   <button class="choice-option active" data-choice="daily"><span>لوك يومي<small>راحة وبساطة طول اليوم</small></span><b>01</b></button>
+   <button class="choice-option" data-choice="outing"><span>خروجة مميزة<small>تفاصيل تلفت من غير مبالغة</small></span><b>02</b></button>
+   <button class="choice-option" data-choice="finish"><span>اللمسة الأخيرة<small>إكسسوارات تكمل اختيارك</small></span><b>03</b></button>
+  </div>
+  <div class="choice-display" id="choiceDisplay">
+   <div class="choice-display-copy"><small id="choiceEyebrow">THE DAILY UNIFORM / 01</small><h3 id="choiceTitle">البساطة اللي بتظبط كل يوم.</h3><p id="choiceText">ابدأ بقطعة أساسية سهلة التنسيق، وخلي راحتك جزء من الستايل.</p><a href="#shop" id="choiceLink">اكتشف الاختيارات ←</a></div>
+  </div>
+ </div>
+</section>
 <section class="shop" id="shop"><div class="section-head"><div><div class="kicker" style="color:#98734f">CURATED FOR YOU</div><h2>تشكيلة الجبلاوي</h2><p>اختياراتنا اليومية — اختار القطعة اللي شبهك.</p></div><div class="controls"><span class="count" id="productCount"></span><select class="sort" id="sort" aria-label="ترتيب المنتجات"><option value="default">ترتيب افتراضي</option><option value="name">الاسم أ–ي</option><option value="price">السعر من الأقل</option></select></div></div><div class="controls" style="margin-bottom:20px"><button class="filter active" data-cat="all">الكل</button><button class="filter" data-cat="رجالي">رجالي</button><button class="filter" data-cat="حريمي">حريمي</button><button class="filter" data-cat="إكسسوارات">إكسسوارات</button><button class="filter" data-cat="favorites">♡ المفضلة</button></div><div class="grid" id="products" aria-live="polite"></div></section>
 
 <section class="shopping-guide" id="style-guide">
