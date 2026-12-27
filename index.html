@@ -139,7 +139,7 @@ body:before{content:"";position:fixed;z-index:100;top:0;right:0;width:var(--scro
 /* Light / dark appearance switch */
 .theme-toggle{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:30px;padding:10px 13px;cursor:pointer;font-size:12px;white-space:nowrap;transition:background .25s,color .25s,border-color .25s,transform .25s}
 .theme-toggle:hover{transform:translateY(-2px);border-color:var(--tan)}
-html[data-theme="dark"]{color-scheme:dark;--ink:#f3e9df;--espresso:#160f0c;--brown:#d4b18e;--tan:#bd9870;--sand:#46372d;--cream:#171311;--paper:#211a16;--muted:#b5a496;--line:#493b31}
+html[data-theme="dark"]{color-scheme:dark;--ink:#f5f1ed;--espresso:#050505;--brown:#d4b18e;--tan:#bd9870;--sand:#292929;--cream:#050505;--paper:#111111;--muted:#b8b0a8;--line:#333333}
 html[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
 html[data-theme="dark"] .header{background:#211a16ed;border-color:var(--line)}
 html[data-theme="dark"] .logo,html[data-theme="dark"] .links a{color:#f3e9df}
@@ -163,6 +163,31 @@ html[data-theme="dark"] .footer-main p{color:#bba996}
 html[data-theme="dark"] .footer-links a{color:#e9d9c8}
 html[data-theme="dark"] .copyright{border-color:#ffffff20;color:#a99480}
 html[data-theme="dark"] .header .logo small{color:#bd9870}
+
+
+/* True black dark theme — remove remaining cream surfaces */
+html[data-theme="dark"] body,
+html[data-theme="dark"] .values{background:#050505;color:#f5f1ed}
+html[data-theme="dark"] .header{background:#090909ed}
+html[data-theme="dark"] .shop,
+html[data-theme="dark"] .buyer-notes{background:#080808}
+html[data-theme="dark"] .product,
+html[data-theme="dark"] .note-card,
+html[data-theme="dark"] .guide-card,
+html[data-theme="dark"] .quick-card,
+html[data-theme="dark"] .panel{background:#111;color:#f5f1ed;border-color:#333}
+html[data-theme="dark"] .product-meta{background:#191919;border-color:#383838}
+html[data-theme="dark"] .empty{background:#111;color:#c8c0b8}
+html[data-theme="dark"] .search,
+html[data-theme="dark"] .filter,
+html[data-theme="dark"] .sort,
+html[data-theme="dark"] .details-btn,
+html[data-theme="dark"] .favorite,
+html[data-theme="dark"] .theme-toggle{background:#151515;color:#f5f1ed;border-color:#3b3b3b}
+html[data-theme="dark"] .announcement,
+html[data-theme="dark"] footer{background:#000;color:#f5f1ed}
+html[data-theme="dark"] .filter.active,
+html[data-theme="dark"] .filter:hover{background:#bd9870;color:#100b08;border-color:#bd9870}
 
 </style>
 </head>
