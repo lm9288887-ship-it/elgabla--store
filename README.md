@@ -3,7 +3,7 @@
 واجهة متجر عربية RTL بتصميم بني ودرجات تان، مبنية بـ HTML وCSS وJavaScript بدون اعتماديات.
 
 ## التشغيل
-افتح `index.html` في المتصفح، أو فعّل GitHub Pages من Settings → Pages واختر فرع `main` ومجلد الجذر.
+افتح `index.html` في المتصفح للتجربة المحلية. أضفت Workflow للنشر التلقائي على GitHub Pages عند كل تحديث لفرع `main`؛ من Settings → Pages اختر **GitHub Actions** كمصدر النشر أول مرة، وبعد نجاح الـWorkflow هيظهر رابط الموقع في تبويب Actions أو Settings → Pages.
 
 ## قبل النشر الفعلي
 - استبدل المنتجات التجريبية في مصفوفة `products` داخل `index.html` بأسماء المنتجات والأوصاف والأسعار والصور الحقيقية.
