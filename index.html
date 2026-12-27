@@ -135,11 +135,31 @@ body:before{content:"";position:fixed;z-index:100;top:0;right:0;width:var(--scro
  body.pointer-light-on:after{opacity:1}
 }
 
+
+/* Light / dark appearance switch */
+.theme-toggle{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:30px;padding:10px 13px;cursor:pointer;font-size:12px;white-space:nowrap;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.theme-toggle:hover{transform:translateY(-2px);border-color:var(--tan)}
+html[data-theme="dark"]{color-scheme:dark;--ink:#f3e9df;--espresso:#160f0c;--brown:#d4b18e;--tan:#bd9870;--sand:#46372d;--cream:#171311;--paper:#211a16;--muted:#b5a496;--line:#493b31}
+html[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
+html[data-theme="dark"] .header{background:#211a16ed;border-color:var(--line)}
+html[data-theme="dark"] .logo,html[data-theme="dark"] .links a{color:#f3e9df}
+html[data-theme="dark"] .search,html[data-theme="dark"] .filter,html[data-theme="dark"] .sort,html[data-theme="dark"] .details-btn,html[data-theme="dark"] .favorite{background:#2b211b;color:#f3e9df;border-color:#514236}
+html[data-theme="dark"] .shop,html[data-theme="dark"] .buyer-notes{background:#1d1713}
+html[data-theme="dark"] .product,html[data-theme="dark"] .note-card,html[data-theme="dark"] .guide-card{background:#261e19;border-color:#493b31;color:#f3e9df}
+html[data-theme="dark"] .product-meta{background:#30251e;border-color:#514236;color:#e8d4c1}
+html[data-theme="dark"] .quick-card,html[data-theme="dark"] .panel{background:#211a16;color:#f3e9df}
+html[data-theme="dark"] .quick-close,html[data-theme="dark"] .close{background:#403229;color:#fff}
+html[data-theme="dark"] .empty{background:#261e19;color:#c6b5a5}
+html[data-theme="dark"] .values{background:#171311}
+html[data-theme="dark"] .theme-toggle{background:#30251e;color:#f5e9dc;border-color:#5a4737}
+html[data-theme="dark"] .filter.active,html[data-theme="dark"] .filter:hover{background:#bd9870;color:#211510;border-color:#bd9870}
+@media(max-width:480px){.theme-toggle{padding:9px 10px;font-size:10px}.theme-toggle span{display:none}}
+
 </style>
 </head>
 <body>
 <div class="announcement">الجبلاوي — اختيارات كاجوال لحضور مختلف</div>
-<header class="header"><a class="logo" href="#" style="text-decoration:none">الجبلاوي<small>CASUAL WEAR</small></a><nav class="links"><a href="#categories">التصنيفات</a><a href="#shop">التشكيلة</a><a href="#story">عن الجبلاوي</a></nav><div class="actions"><input class="search" id="search" type="search" placeholder="ابحث عن قطعة..." aria-label="ابحث عن منتج"><button class="cart" id="openCart" aria-haspopup="dialog" aria-controls="drawer">السلة · <span id="count" aria-live="polite">0</span></button></div></header>
+<header class="header"><a class="logo" href="#" style="text-decoration:none">الجبلاوي<small>CASUAL WEAR</small></a><nav class="links"><a href="#categories">التصنيفات</a><a href="#shop">التشكيلة</a><a href="#story">عن الجبلاوي</a></nav><div class="actions"><input class="search" id="search" type="search" placeholder="ابحث عن قطعة..." aria-label="ابحث عن منتج"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن">☾ <span>الوضع الداكن</span></button><button class="cart" id="openCart" aria-haspopup="dialog" aria-controls="drawer">السلة · <span id="count" aria-live="polite">0</span></button></div></header>
 <main>
 <section class="hero"><div class="hero-copy"><div class="kicker">ELGABLAWY / EVERYDAY ESSENTIALS</div><h1>ستايل بسيط.<br>حضور مختلف.</h1><p>قطع كاجوال تختارها على مزاجك، وتلبسها بطريقتك. اكتشف اختيارات الجبلاوي وخلي التفاصيل تتكلم.</p><a class="cta" href="#shop">اكتشف التشكيلة <span>←</span></a></div><div class="hero-art" role="img" aria-label="إطلالة كاجوال من تشكيلة الجبلاوي"><div class="hero-stamp">THE EVERYDAY EDIT · ELGABLAWY</div></div></section>
 <section class="intro" id="categories"><div class="kicker">THE COLLECTION</div><h2>اختار ستايلك</h2><p>تصفح الأقسام واكتشف القطع اللي تناسب ذوقك.</p></section>
@@ -274,6 +294,31 @@ document.getElementById("year").textContent=new Date().getFullYear();render();re
  },{passive:true});
  addEventListener('pointerleave',()=>document.body.classList.remove('pointer-light-on'),{passive:true});
  addEventListener('pointerenter',()=>document.body.classList.add('pointer-light-on'),{passive:true});
+})();
+</script>
+
+
+<script>
+/* Persistent light/dark mode */
+(()=> {
+ const root=document.documentElement,button=document.getElementById('themeToggle');
+ if(!button)return;
+ let saved='light';
+ try{saved=localStorage.getItem('elgablawy-theme')||'light'}catch{}
+ const apply=theme=>{
+  const dark=theme==='dark';
+  root.dataset.theme=dark?'dark':'light';
+  button.innerHTML=dark?'☀ <span>الوضع العادي</span>':'☾ <span>الوضع الداكن</span>';
+  button.setAttribute('aria-label',dark?'تفعيل الوضع العادي':'تفعيل الوضع الداكن');
+  button.setAttribute('aria-pressed',String(dark));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#171311':'#241713');
+ };
+ apply(saved);
+ button.addEventListener('click',()=>{
+  const next=root.dataset.theme==='dark'?'light':'dark';
+  apply(next);
+  try{localStorage.setItem('elgablawy-theme',next)}catch{}
+ });
 })();
 </script>
 
