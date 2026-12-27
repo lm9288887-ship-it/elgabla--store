@@ -198,11 +198,35 @@ html[data-theme="dark"] .filter:hover{background:#bd9870;color:#100b08;border-co
  }
 }
 
+
+/* UI Moments-inspired mobile navigation and tactile feedback */
+.menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--paper);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.menu-toggle span{display:block;width:15px;height:1.5px;background:currentColor;transition:transform .22s,opacity .18s}
+.menu-toggle:active{transform:scale(.94)}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+@media(max-width:800px){
+ .header{position:sticky}
+ .menu-toggle{display:flex;order:2}
+ .header .links{display:none;position:absolute;top:calc(100% + 1px);left:4vw;right:4vw;z-index:12;flex-direction:column;gap:0;padding:8px;background:var(--paper);border:1px solid var(--line);box-shadow:0 16px 34px #0002;border-radius:12px}
+ .header .links.is-open{display:flex;animation:menuDrop .2s ease both}
+ .header .links a{padding:13px 15px;border-bottom:1px solid var(--line);color:var(--ink)}
+ .header .links a:last-child{border-bottom:0}
+ .header .actions{order:3}
+}
+@keyframes menuDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+html[data-theme="dark"] .menu-toggle{background:#151515;color:#f5f1ed;border-color:#3b3b3b}
+html[data-theme="dark"] .header .links{background:#111;border-color:#333}
+html[data-theme="dark"] .header .links a{color:#f5f1ed;border-color:#333}
+.filter,.favorite,.details-btn,.add,.cart,.theme-toggle,.close,.quick-close,.checkout{transition:transform .18s ease,background-color .2s,border-color .2s,color .2s}
+.filter:active,.favorite:active,.details-btn:active,.add:active,.cart:active,.theme-toggle:active,.close:active,.quick-close:active,.checkout:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.menu-toggle span,.header .links.is-open{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="announcement">الجبلاوي — اختيارات كاجوال لحضور مختلف</div>
-<header class="header"><a class="logo" href="#" style="text-decoration:none">الجبلاوي<small>CASUAL WEAR</small></a><nav class="links"><a href="#categories">التصنيفات</a><a href="#shop">التشكيلة</a><a href="#story">عن الجبلاوي</a></nav><div class="actions"><input class="search" id="search" type="search" placeholder="ابحث عن قطعة..." aria-label="ابحث عن منتج"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن">☾ <span>الوضع الداكن</span></button><button class="cart" id="openCart" aria-haspopup="dialog" aria-controls="drawer">السلة · <span id="count" aria-live="polite">0</span></button></div></header>
+<header class="header"><a class="logo" href="#" style="text-decoration:none">الجبلاوي<small>CASUAL WEAR</small></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button><nav class="links" id="mainNav"><a href="#categories">التصنيفات</a><a href="#shop">التشكيلة</a><a href="#story">عن الجبلاوي</a></nav><div class="actions"><input class="search" id="search" type="search" placeholder="ابحث عن قطعة..." aria-label="ابحث عن منتج"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن">☾ <span>الوضع الداكن</span></button><button class="cart" id="openCart" aria-haspopup="dialog" aria-controls="drawer">السلة · <span id="count" aria-live="polite">0</span></button></div></header>
 <main>
 <section class="hero"><div class="hero-copy"><div class="kicker">ELGABLAWY / EVERYDAY ESSENTIALS</div><h1>ستايل بسيط.<br>حضور مختلف.</h1><p>قطع كاجوال تختارها على مزاجك، وتلبسها بطريقتك. اكتشف اختيارات الجبلاوي وخلي التفاصيل تتكلم.</p><a class="cta" href="#shop">اكتشف التشكيلة <span>←</span></a></div><div class="hero-art" role="img" aria-label="إطلالة كاجوال من تشكيلة الجبلاوي"><div class="hero-stamp">THE EVERYDAY EDIT · ELGABLAWY</div></div></section>
 <section class="intro" id="categories"><div class="kicker">THE COLLECTION</div><h2>اختار ستايلك</h2><p>تصفح الأقسام واكتشف القطع اللي تناسب ذوقك.</p></section>
@@ -362,6 +386,30 @@ document.getElementById("year").textContent=new Date().getFullYear();render();re
   apply(next);
   try{localStorage.setItem('elgablawy-theme',next)}catch{}
  });
+})();
+</script>
+
+
+<script>
+/* Accessible compact menu for touch screens */
+(()=>{
+ const button=document.getElementById('menuToggle');
+ const menu=document.getElementById('mainNav');
+ if(!button||!menu)return;
+ const close=()=>{
+  button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-label','فتح القائمة');
+  menu.classList.remove('is-open');
+ };
+ button.addEventListener('click',()=>{
+  const open=button.getAttribute('aria-expanded')!=='true';
+  button.setAttribute('aria-expanded',String(open));
+  button.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');
+  menu.classList.toggle('is-open',open);
+ });
+ menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!button.contains(e.target))close()});
 })();
 </script>
 
