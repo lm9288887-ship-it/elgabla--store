@@ -680,3 +680,32 @@ update();requestAnimationFrame(()=>{const first=cards[0];if(first)track.scrollLe
 <style>
 .rack-card{cursor:pointer}.rack-visual{background:#fafafa}.rack-visual.image-missing:before{content:'HOODIE PREVIEW';font:10px Arial;letter-spacing:2px;color:#888}.rack-visual.image-missing:after{content:'الصورة هتظهر بعد رفع ملفات المنتجات';position:absolute;bottom:22px;z-index:2;font-size:10px;color:#888;filter:none;background:none;width:auto;height:auto}.rack-product-image{width:78%;height:88%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 16px 13px #00000018);transition:transform .38s cubic-bezier(.2,.7,.2,1)}.rack-card.is-active .rack-product-image{transform:translateY(-7px) scale(1.025)}.rack-card:not(.is-active) .rack-product-image{transform:scale(.94);opacity:.82}.rack-info b{font-size:clamp(11px,1.2vw,14px)}.quick-view-switch{position:absolute;z-index:2;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:4px;border-radius:30px;background:#ffffffdf;box-shadow:0 4px 18px #00000012}.quick-view-switch button{border:0;border-radius:22px;background:transparent;padding:8px 16px;font:11px Arial;cursor:pointer;color:#333}.quick-view-switch button.active{background:#0a0a0a;color:#fff}.quick-image-wrap{background:#fafafa!important}.quick-card .quick-image-wrap img{object-fit:contain;padding:18px}.quick-size-label{font-size:12px;margin:14px 0 6px;color:var(--brown)}.quick-size{border:1px solid var(--line);background:white;color:#111;padding:11px;width:100%;border-radius:3px}.rack-add{margin-inline-start:auto;padding-inline:14px!important;background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a!important}.rack-track{scroll-snap-type:x mandatory}.rack-card{scroll-snap-align:center}.rack-visual:after{bottom:7%;width:43%;height:9px;filter:blur(10px)}@media(max-width:620px){.rack-card{flex-basis:76vw}.rack-visual{height:290px}.rack-product-image{width:82%;height:90%}.quick-card .quick-image-wrap{height:270px!important}.quick-card .quick-image-wrap img{height:270px!important;padding:12px}}
 </style>
+<style>
+/* Garment rack: angled side profile that straightens on hover/focus/center */
+#rackTrack .rack-visual{perspective:950px;perspective-origin:50% 48%}
+#rackTrack .rack-product-image{
+ transform:rotateY(-25deg) rotateZ(-1deg) scale(.94);
+ transform-origin:50% 50%;
+ backface-visibility:hidden;
+ transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .5s,opacity .35s;
+ filter:drop-shadow(13px 15px 12px #00000020);
+}
+#rackTrack .rack-card.is-active .rack-product-image,
+#rackTrack .rack-card:hover .rack-product-image,
+#rackTrack .rack-card:focus-visible .rack-product-image{
+ transform:rotateY(0deg) rotateZ(0deg) translateY(-8px) scale(1.045);
+ filter:drop-shadow(0 19px 15px #00000020);
+ opacity:1;
+}
+#rackTrack .rack-visual:after{transition:width .55s,opacity .4s,filter .5s}
+#rackTrack .rack-card.is-active .rack-visual:after,
+#rackTrack .rack-card:hover .rack-visual:after,
+#rackTrack .rack-card:focus-visible .rack-visual:after{width:52%;opacity:.72;filter:blur(14px)}
+@media(hover:hover) and (pointer:fine){
+ #rackTrack .rack-card:not(.is-active):hover{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ #rackTrack .rack-product-image,#rackTrack .rack-visual:after{transition:none}
+ #rackTrack .rack-product-image{transform:none!important}
+}
+</style>
