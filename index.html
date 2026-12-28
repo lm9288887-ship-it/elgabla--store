@@ -548,7 +548,7 @@ document.getElementById("choiceLink").onclick=()=>{category=preset.cat;document.
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save("elgablawy-favorites",favorites);render();toast("تم تحديث المفضلة ♥")}
 function addToCart(id,size="M"){cart[id]=(cart[id]||0)+1;cartSizes[id]=size;save("elgablawy-cart",cart);save("elgablawy-cart-sizes",cartSizes);renderCart();toast("اتضاف للسلة ✓ — مقاس "+size)}
 function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];save("elgablawy-cart",cart);renderCart()}
-let lastFocused=null;function openQuickView(id){let p=products.find(x=>x.id===id);if(!p)return;lastFocused=document.activeElement;let side="front";const quickImage=document.getElementById("quickImage"),quickFallback=document.getElementById("quickImageFallback"),front=document.getElementById("quickFront"),back=document.getElementById("quickBack");const showSide=next=>{side=next;const src=next==="back"?(p.backImage||p.image):p.image;quickImage.style.display=src?"block":"none";quickFallback.style.display=src?"none":"grid";quickImage.onerror=()=>{quickImage.style.display="none";quickFallback.style.display="grid"};quickImage.src=src||"";quickImage.alt=p.name+" — "+(next==="front"?"Front":"Back");front.classList.toggle("active",next==="front");back.classList.toggle("active",next==="back");front.setAttribute("aria-pressed",String(next==="front"));back.setAttribute("aria-pressed",String(next==="back"))};front.onclick=()=>showSide("front");back.onclick=()=>showSide("back");showSide("front");document.getElementById("quickSize").value=cartSizes[p.id]||"M";document.getElementById("quickName").textContent=p.name;document.getElementById("quickDesc").textContent=p.desc;document.getElementById("quickCategory").textContent=p.cat;document.getElementById("quickPrice").textContent=p.price?money(p.price):"السعر غير معلن";document.getElementById("quickAdd").onclick=()=>{addToCart(p.id,document.getElementById("quickSize").value);closeQuickView();openCart()};document.getElementById("quickView").classList.add("open");document.body.classList.add("modal-open");document.getElementById("quickClose").focus()}
+let lastFocused=null;function openQuickView(id){let p=products.find(x=>x.id===id);if(!p)return;lastFocused=document.activeElement;let side="front";const quickImage=document.getElementById("quickImage"),quickFallback=document.getElementById("quickImageFallback"),front=document.getElementById("quickFront"),back=document.getElementById("quickBack");const showSide=(next,animate=true)=>{side=next;const switchWrap=front.parentElement;switchWrap.dataset.active=next;if(animate){switchWrap.classList.remove("is-switching");void switchWrap.offsetWidth;switchWrap.classList.add("is-switching")}const src=next==="back"?(p.backImage||p.image):p.image;quickImage.style.display=src?"block":"none";quickFallback.style.display=src?"none":"grid";quickImage.onerror=()=>{quickImage.style.display="none";quickFallback.style.display="grid"};quickImage.src=src||"";quickImage.alt=p.name+" — "+(next==="front"?"Front":"Back");front.classList.toggle("active",next==="front");back.classList.toggle("active",next==="back");front.setAttribute("aria-pressed",String(next==="front"));back.setAttribute("aria-pressed",String(next==="back"))};front.onclick=()=>showSide("front");back.onclick=()=>showSide("back");showSide("front",false);document.getElementById("quickSize").value=cartSizes[p.id]||"M";document.getElementById("quickName").textContent=p.name;document.getElementById("quickDesc").textContent=p.desc;document.getElementById("quickCategory").textContent=p.cat;document.getElementById("quickPrice").textContent=p.price?money(p.price):"السعر غير معلن";document.getElementById("quickAdd").onclick=()=>{addToCart(p.id,document.getElementById("quickSize").value);closeQuickView();openCart()};document.getElementById("quickView").classList.add("open");document.body.classList.add("modal-open");document.getElementById("quickClose").focus()}
 function closeQuickView(){document.getElementById("quickView").classList.remove("open");if(!document.getElementById("drawer").classList.contains("open"))document.body.classList.remove("modal-open");if(lastFocused)lastFocused.focus()}
 function renderCart(){let entries=Object.entries(cart).filter(([id])=>products.some(p=>p.id===Number(id)));document.getElementById("count").textContent=entries.reduce((s,[,q])=>s+q,0);document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return '<div class="cart-line"><div><b>'+p.name+'</b><div class="note">'+"المقاس: "+(cartSizes[id]||"M")+" · "+(p.price?money(p.price):"السعر غير معلن")+'</div></div><div class="qty"><button onclick="changeQty('+id+',-1)">−</button>'+q+'<button onclick="changeQty('+id+',1)">+</button></div></div>'}).join(""):'<p class="note">السلة لسه فاضية. اختار قطعة تعجبك.</p>';const hasPendingPrice=entries.some(([id])=>!Number(products.find(p=>p.id==id).price));document.getElementById("total").textContent=hasPendingPrice?"غير متاح — الأسعار غير مدخلة":money(entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0))}
 document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat===category));render()}));
@@ -664,11 +664,15 @@ document.getElementById("year").textContent=new Date().getFullYear();render();re
   button.innerHTML=dark?'☀ <span>الوضع العادي</span>':'☾ <span>الوضع الداكن</span>';
   button.setAttribute('aria-label',dark?'تفعيل الوضع العادي':'تفعيل الوضع الداكن');
   button.setAttribute('aria-pressed',String(dark));
+  button.dataset.state=dark?'dark':'light';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#050705':'#ffffff');
  };
  apply(saved);
  button.addEventListener('click',()=>{
   const next=root.dataset.theme==='dark'?'light':'dark';
+  button.classList.remove('is-switching');
+  void button.offsetWidth;
+  button.classList.add('is-switching');
   apply(next);
   try{localStorage.setItem(themeKey,next)}catch{}
  });
@@ -772,8 +776,8 @@ const select=card=>{const id=Number(card.dataset.id);track.querySelectorAll('.ra
 track.addEventListener('scroll',()=>{if(!updateRaf)updateRaf=requestAnimationFrame(()=>{update();updateRaf=0})},{passive:true});
 cards.forEach(card=>{let size='M';sizeByProduct.set(Number(card.dataset.id),size);card.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();size=b.dataset.size;sizeByProduct.set(Number(card.dataset.id),size);card.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));card.querySelector('.rack-add').addEventListener('click',e=>{e.stopPropagation();addToCart(Number(card.dataset.id),size);openCart()});card.addEventListener('click',e=>{if(e.target.closest('button')||Date.now()<suppressClickUntil)return;select(card)});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(card)}})});
 const frontToggle=document.getElementById('viewFront'),backToggle=document.getElementById('viewBack');
-const setRackSide=side=>{track.dataset.showSide=side;frontToggle.classList.toggle('is-active',side==='front');backToggle.classList.toggle('is-active',side==='back');frontToggle.setAttribute('aria-pressed',String(side==='front'));backToggle.setAttribute('aria-pressed',String(side==='back'))};
-frontToggle.addEventListener('click',()=>setRackSide('front'));backToggle.addEventListener('click',()=>setRackSide('back'));setRackSide('front');
+const setRackSide=(side,animate=true)=>{track.dataset.showSide=side;frontToggle.classList.toggle('is-active',side==='front');backToggle.classList.toggle('is-active',side==='back');frontToggle.setAttribute('aria-pressed',String(side==='front'));backToggle.setAttribute('aria-pressed',String(side==='back'));const switchWrap=frontToggle.parentElement;switchWrap.dataset.active=side;if(animate){switchWrap.classList.remove('is-switching');void switchWrap.offsetWidth;switchWrap.classList.add('is-switching')}};
+frontToggle.addEventListener('click',()=>setRackSide('front'));backToggle.addEventListener('click',()=>setRackSide('back'));setRackSide('front',false);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let down=false,lastX=0,lastY=0,startX=0,startY=0,lastT=0,velocity=0,inertia=0,snapTimer=0,wheelFrame=0,wheelTarget=0,dragCard=null,bagDragging=false;
 const nearest=()=>{const center=track.scrollLeft+track.clientWidth/2;let target=0,dist=Infinity;cards.forEach(c=>{const pos=c.offsetLeft+c.offsetWidth/2,d=Math.abs(pos-center);if(d<dist){dist=d;target=pos-track.clientWidth/2}});return Math.max(0,Math.min(track.scrollWidth-track.clientWidth,target))};
 const settle=()=>{cancelAnimationFrame(inertia);if(reduced){track.scrollLeft=nearest();return}const from=track.scrollLeft,to=nearest(),delta=to-from;let t0;const animate=t=>{if(!t0)t0=t;const p=Math.min(1,(t-t0)/360);track.scrollLeft=from+delta*(1-Math.pow(1-p,4));if(p<1)inertia=requestAnimationFrame(animate)};inertia=requestAnimationFrame(animate)};
@@ -1050,3 +1054,108 @@ html[data-theme="dark"] .editorial-rack.is-bag-dragging .rack-drop-zone{backgrou
  .rack-card:hover .garment-shell,.rack-card:focus-visible .garment-shell{transform:none}
 }
 </style>
+
+<style id="switch-stretch-microinteraction">
+/* Stretching thumb microinteraction: the indicator travels and briefly elongates. */
+.theme-toggle{
+  position:relative;
+  padding-inline-start:54px!important;
+  min-height:40px;
+  --theme-shift:16px;
+}
+.theme-toggle::after{
+  content:"";
+  position:absolute;
+  left:8px;
+  top:50%;
+  width:36px;
+  height:20px;
+  border-radius:20px;
+  background:#dededb;
+  transform:translateY(-50%);
+  transition:background .28s ease;
+  pointer-events:none;
+}
+.theme-toggle::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:10px;
+  top:50%;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#111;
+  transform:translateY(-50%);
+  translate:0 0;
+  scale:1 1;
+  transition:translate .52s cubic-bezier(.2,.8,.2,1),background .28s ease;
+  pointer-events:none;
+}
+.theme-toggle[aria-pressed="true"]::before{translate:var(--theme-shift) 0}
+.theme-toggle[aria-pressed="true"]::after{background:#46533d}
+.theme-toggle.is-switching::before{animation:toggleThumbStretch .54s cubic-bezier(.2,.8,.25,1) both}
+@keyframes toggleThumbStretch{
+  0%{scale:1 1}
+  34%{scale:1.48 1}
+  68%{scale:.88 1}
+  100%{scale:1 1}
+}
+.rack-view-switch,.quick-view-switch{
+  position:relative;
+  isolation:isolate;
+  gap:0!important;
+  overflow:hidden;
+}
+.rack-view-switch::before,.quick-view-switch::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:3px;
+  bottom:3px;
+  right:3px;
+  width:calc((100% - 6px)/2);
+  border-radius:inherit;
+  background:#111;
+  pointer-events:none;
+  translate:0 0;
+  scale:1 1;
+  transition:translate .54s cubic-bezier(.2,.8,.2,1),background .25s ease;
+}
+.rack-view-switch[data-active="back"]::before,
+.quick-view-switch[data-active="back"]::before{translate:-100% 0}
+.rack-view-switch.is-switching::before,
+.quick-view-switch.is-switching::before{animation:toggleThumbStretch .54s cubic-bezier(.2,.8,.25,1) both}
+.rack-view-switch .rack-view-button,
+.quick-view-switch button{
+  position:relative;
+  z-index:1;
+  flex:1 1 50%;
+  background:transparent!important;
+  transition:color .25s ease;
+}
+.rack-view-switch .rack-view-button.is-active,
+.quick-view-switch button.active{color:#fff!important}
+html[data-theme="dark"] .rack-view-switch::before,
+html[data-theme="dark"] .quick-view-switch::before{background:#c9f56a}
+html[data-theme="dark"] .rack-view-switch .rack-view-button.is-active,
+html[data-theme="dark"] .quick-view-switch button.active{color:#10140b!important}
+html[data-theme="dark"] .theme-toggle{background:#11170f;color:#eaf4df;border-color:#35442a}
+html[data-theme="dark"] .theme-toggle::after{background:#34432d}
+html[data-theme="dark"] .theme-toggle::before{background:#c9f56a}
+html[data-theme="dark"] .theme-toggle[aria-pressed="true"]::after{background:#465d35}
+@media(max-width:480px){
+  .theme-toggle{width:42px!important;height:38px;min-height:38px;padding:0!important;font-size:0!important;--theme-shift:14px}
+  .theme-toggle span{display:none!important}
+  .theme-toggle::after{left:4px;width:34px;height:18px}
+  .theme-toggle::before{left:6px;width:14px;height:14px}
+  .rack-view-switch{max-width:48vw}
+  .rack-view-switch .rack-view-button{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .theme-toggle,.theme-toggle::before,.theme-toggle::after,
+  .rack-view-switch::before,.quick-view-switch::before,
+  .rack-view-switch .rack-view-button,.quick-view-switch button{transition:none!important;animation:none!important}
+}
+</style>
+
