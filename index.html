@@ -532,3 +532,27 @@ document.getElementById("year").textContent=new Date().getFullYear();render();re
 .checkout-fields input{width:100%;min-width:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:5px;padding:11px 12px}
 html[data-theme="dark"] .checkout-fields input{background:#211d1a}
 </style>
+<style>
+@media(max-width:800px){
+ .header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:10px;padding:12px 5vw}
+ .header>.logo{grid-column:1;grid-row:1}
+ .header>.menu-toggle{grid-column:2;grid-row:1;justify-self:end}
+ .header>.actions{grid-column:1/-1;grid-row:2;display:flex;width:100%;gap:7px}
+ .header .search{flex:1;min-width:0;width:auto}
+ .header .theme-toggle{padding:9px 10px;font-size:11px}
+ .header .cart{white-space:nowrap}
+}
+@media(max-width:380px){
+ .header{padding-inline:4vw;column-gap:8px}
+ .header .actions{gap:5px}
+ .header .theme-toggle{width:38px;height:38px;padding:0;font-size:0;display:grid;place-items:center}
+ .header .theme-toggle span{display:none}
+ .header .cart{padding:10px 9px;font-size:10px}
+ .header .search{font-size:11px;padding:10px 9px}
+}
+.quick-view .quick-card{overscroll-behavior:contain}
+.choice-display{transition:opacity .25s ease}
+.choice-display.is-changing{opacity:.72}
+.choice-option:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.choice-display{transition:none}}
+</style>
