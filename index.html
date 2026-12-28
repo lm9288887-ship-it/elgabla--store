@@ -330,7 +330,18 @@ function renderCart(){let entries=Object.entries(cart).filter(([id])=>products.s
 document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat===category));render()}));
 document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat===category));render()}));
 document.getElementById("search").addEventListener("input",render);document.getElementById("sort").addEventListener("change",render);
-document.getElementById("quickClose").onclick=closeQuickView;document.getElementById("quickView").addEventListener("click",e=>{if(e.target.id==="quickView")closeQuickView()});function openCart(){lastFocused=document.activeElement;document.getElementById("drawer").classList.add("open");document.body.classList.add("modal-open");document.getElementById("closeCart").focus()}function closeCart(){document.getElementById("drawer").classList.remove("open");if(!document.getElementById("quickView").classList.contains("open"))document.body.classList.remove("modal-open");if(lastFocused)lastFocused.focus()}document.getElementById("openCart").onclick=openCart;document.getElementById("closeCart").onclick=closeCart;document.getElementById("drawer").addEventListener("click",e=>{if(e.target.id==="drawer")closeCart()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeQuickView()}});
+document.getElementById("quickClose").onclick=closeQuickView;document.getElementById("quickView").addEventListener("click",e=>{if(e.target.id==="quickView")closeQuickView()});function openCart(){lastFocused=document.activeElement;document.getElementById("drawer").classList.add("open");document.body.classList.add("modal-open");document.getElementById("closeCart").focus()}function closeCart(){document.getElementById("drawer").classList.remove("open");if(!document.getElementById("quickView").classList.contains("open"))document.body.classList.remove("modal-open");if(lastFocused)lastFocused.focus()}document.getElementById("openCart").onclick=openCart;document.getElementById("closeCart").onclick=closeCart;document.getElementById("drawer").addEventListener("click",e=>{if(e.target.id==="drawer")closeCart()});document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closeCart();closeQuickView();return}
+ if(e.key!=="Tab")return;
+ const active=document.querySelector(".quick-view.open")||document.querySelector(".drawer.open");
+ if(!active)return;
+ const scope=active.querySelector(".quick-card")||active.querySelector(".panel");
+ const focusables=Array.from(scope.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>el.getClientRects().length);
+ if(!focusables.length){e.preventDefault();return}
+ const first=focusables[0],last=focusables[focusables.length-1];
+ if(e.shiftKey&&(document.activeElement===first||!scope.contains(document.activeElement))){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&(document.activeElement===last||!scope.contains(document.activeElement))){e.preventDefault();first.focus()}
+});
 document.getElementById("clearCart").onclick=()=>{cart={};save("elgablawy-cart",cart);renderCart();toast("السلة اتفضّت")};
 
 document.getElementById("placeOrder").onclick=()=>{
