@@ -273,18 +273,71 @@ html[data-theme="dark"] .checkout-fields input{background:#211d1a}
 .choice-display.is-changing{opacity:.72}
 .choice-option:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.choice-display{transition:none}}
-</style></head>
+</style>
+<style id="beige-black-orange-theme">
+:root{
+ --ink:#171411;--espresso:#080808;--brown:#30251e;--tan:#f07824;
+ --sand:#e7ddcf;--cream:#f2ede5;--paper:#fbf8f2;--muted:#746b62;--line:#ddd3c7;
+}
+body{background:var(--cream);color:var(--ink)}
+.header{background:#fbf8f2ed;border-color:var(--line)}
+.logo{color:#111}
+.logo small,.kicker,.intro .kicker,.guide-number{color:#e87520}
+.links a:hover,.guide-card a:hover{color:#e87520}
+.hero{background:#080808}
+.cta,.orrery-marquee{background:#f07824;color:#120d09}
+.cta:hover{background:#ff913f}
+.shop,.buyer-notes{background:#eae2d7}
+.product,.note-card,.guide-card{background:#fbf8f2;border-color:#ddd3c7}
+.filter,.sort,.details-btn,.favorite{background:#fbf8f2;color:#30251e;border-color:#d8cdbf}
+.filter.active,.filter:hover,.cart,.add,.checkout{background:#111;color:#fff;border-color:#111}
+.filter.active,.filter:hover{background:#f07824;color:#17110c;border-color:#f07824}
+.tag{background:#fff8ef;color:#a84e0c}
+.story,.story-choice{background:#080808}
+.choice-option b,.choice-display-copy small{color:#f07824}
+.choice-option:hover,.choice-option.active{background:#f07824;border-color:#f07824;color:#17110c}
+.choice-display-copy a,.guide-card a{border-color:#f07824}
+.theme-toggle{border-color:#ddd3c7}
+.accent-word{
+ text-decoration-line:underline;
+ text-decoration-color:#f07824;
+ text-decoration-thickness:4px;
+ text-underline-offset:8px;
+ text-decoration-skip-ink:none;
+}
+.intro h2 .accent-word,.section-head h2 .accent-word,.guide-head h2 .accent-word,
+.story-copy h2 .accent-word,.choice-top h2 .accent-word,.policy h2 .accent-word{ text-decoration-thickness:3px;text-underline-offset:6px }
+html[data-theme="dark"]{
+ color-scheme:dark;--ink:#f5f1ed;--espresso:#050505;--brown:#e7d0bb;
+ --tan:#ff872e;--sand:#242424;--cream:#050505;--paper:#111111;--muted:#b8b0a8;--line:#333333;
+}
+html[data-theme="dark"] .shop,html[data-theme="dark"] .buyer-notes,
+html[data-theme="dark"] .values,html[data-theme="dark"] .policy{background:#050505}
+html[data-theme="dark"] .header{background:#090909ed}
+html[data-theme="dark"] .product,html[data-theme="dark"] .note-card,
+html[data-theme="dark"] .guide-card,html[data-theme="dark"] .quick-card,
+html[data-theme="dark"] .panel{background:#111;border-color:#333}
+html[data-theme="dark"] .filter.active,html[data-theme="dark"] .filter:hover,
+html[data-theme="dark"] .choice-option:hover,html[data-theme="dark"] .choice-option.active{
+ background:#f07824;color:#100b08;border-color:#f07824
+}
+html[data-theme="dark"] .cta,html[data-theme="dark"] .orrery-marquee{background:#f07824;color:#100b08}
+html[data-theme="dark"] .theme-toggle{background:#151515;color:#f5f1ed;border-color:#3b3b3b}
+html[data-theme="dark"] .accent-word{text-decoration-color:#ff872e}
+@media(prefers-reduced-motion:reduce){.accent-word{text-decoration-thickness:3px}}
+</style>
+</head>
 <body>
 <div class="announcement">الجبلاوي — اختيارات كاجوال لحضور مختلف</div>
 <header class="header"><a class="logo" href="#" style="text-decoration:none">الجبلاوي<small>CASUAL WEAR</small></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button><nav class="links" id="mainNav"><a href="#categories">التصنيفات</a><a href="#shop">التشكيلة</a><a href="#story">عن الجبلاوي</a></nav><div class="actions"><input class="search" id="search" type="search" placeholder="ابحث عن قطعة..." aria-label="ابحث عن منتج"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن">☾ <span>الوضع الداكن</span></button><button class="cart" id="openCart" aria-haspopup="dialog" aria-controls="drawer">السلة · <span id="count" aria-live="polite">0</span></button></div></header>
 <main>
-<section class="hero"><div class="hero-copy"><div class="kicker">ELGABLAWY / EVERYDAY ESSENTIALS</div><h1>ستايل بسيط.<br>حضور مختلف.</h1><p>قطع كاجوال تختارها على مزاجك، وتلبسها بطريقتك. اكتشف اختيارات الجبلاوي وخلي التفاصيل تتكلم.</p><a class="cta" href="#shop">اكتشف التشكيلة <span>←</span></a></div><div class="hero-art" role="img" aria-label="إطلالة كاجوال من تشكيلة الجبلاوي"><div class="hero-stamp">THE EVERYDAY EDIT · ELGABLAWY</div></div></section>
-<section class="intro" id="categories"><div class="kicker">THE COLLECTION</div><h2>اختار ستايلك</h2><p>تصفح الأقسام واكتشف القطع اللي تناسب ذوقك.</p></section>
+<section class="hero"><div class="hero-copy"><div class="kicker">ELGABLAWY / EVERYDAY ESSENTIALS</div><h1>ستايل بسيط.<br><span class="accent-word">حضور مختلف.</span></h1><p>قطع كاجوال تختارها على مزاجك، وتلبسها بطريقتك. اكتشف اختيارات الجبلاوي وخلي التفاصيل تتكلم.</p><a class="cta" href="#shop">اكتشف التشكيلة <span>←</span></a></div><div class="hero-art" role="img" aria-label="إطلالة كاجوال من تشكيلة الجبلاوي"><div class="hero-stamp">THE EVERYDAY EDIT · ELGABLAWY</div></div></section>
+<section class="intro" id="categories"><div class="kicker">THE COLLECTION</div><h2>اختار <span class="accent-word">ستايلك</span></h2><p>تصفح الأقسام واكتشف القطع اللي تناسب ذوقك.</p></section>
 <div class="categories"><a class="category" href="#shop" data-category="رجالي"><span>رجالي<small>MEN'S EDITION</small></span></a><a class="category" href="#shop" data-category="حريمي"><span>حريمي<small>WOMEN'S EDITION</small></span></a><a class="category" href="#shop" data-category="إكسسوارات"><span>إكسسوارات<small>THE FINISHING TOUCH</small></span></a></div>
 
 <div class="orrery-marquee" aria-hidden="true"><div><span>ELGABLAWY EVERYDAY EDITION</span><span>FIND YOUR OWN STYLE</span><span>CASUAL, YOUR WAY</span><span>ELGABLAWY EVERYDAY EDITION</span><span>FIND YOUR OWN STYLE</span><span>CASUAL, YOUR WAY</span></div></div>
 <section class="story-choice" id="find-style">
- <div class="choice-top"><div><div class="kicker">FIND YOUR EVERYDAY LOOK</div><h2>كل يوم له ستايل.<br>إنت تختار الحكاية.</h2></div><p>مش لازم تحتار وسط الاختيارات. اختار المناسبة، وشوف الاتجاه اللي ممكن تبدأ منه إطلالتك.</p></div>
+ <div class="choice-top"><div><div class="kicker">FIND YOUR EVERYDAY LOOK</div><h2>كل يوم له ستايل.<br><span class="accent-word">إنت تختار الحكاية.</span></h2></div><p>مش لازم تحتار وسط الاختيارات. اختار المناسبة، وشوف الاتجاه اللي ممكن تبدأ منه إطلالتك.</p></div>
  <div class="choice-layout">
   <div class="choice-options" role="group" aria-label="اختار ستايلك">
    <button class="choice-option active" data-choice="daily"><span>لوك يومي<small>راحة وبساطة طول اليوم</small></span><b>01</b></button>
@@ -296,10 +349,10 @@ html[data-theme="dark"] .checkout-fields input{background:#211d1a}
   </div>
  </div>
 </section>
-<section class="shop" id="shop"><div class="section-head"><div><div class="kicker" style="color:#98734f">CURATED FOR YOU</div><h2>تشكيلة الجبلاوي</h2><p>اختياراتنا اليومية — اختار القطعة اللي شبهك.</p></div><div class="controls"><span class="count" id="productCount"></span><select class="sort" id="sort" aria-label="ترتيب المنتجات"><option value="default">ترتيب افتراضي</option><option value="name">الاسم أ–ي</option><option value="price">السعر من الأقل</option></select></div></div><div class="controls" style="margin-bottom:20px"><button class="filter active" data-cat="all">الكل</button><button class="filter" data-cat="رجالي">رجالي</button><button class="filter" data-cat="حريمي">حريمي</button><button class="filter" data-cat="إكسسوارات">إكسسوارات</button><button class="filter" data-cat="favorites">♡ المفضلة</button></div><div class="grid" id="products" aria-live="polite"></div></section>
+<section class="shop" id="shop"><div class="section-head"><div><div class="kicker" style="color:#98734f">CURATED FOR YOU</div><h2><span class="accent-word">تشكيلة</span> الجبلاوي</h2><p>اختياراتنا اليومية — اختار القطعة اللي شبهك.</p></div><div class="controls"><span class="count" id="productCount"></span><select class="sort" id="sort" aria-label="ترتيب المنتجات"><option value="default">ترتيب افتراضي</option><option value="name">الاسم أ–ي</option><option value="price">السعر من الأقل</option></select></div></div><div class="controls" style="margin-bottom:20px"><button class="filter active" data-cat="all">الكل</button><button class="filter" data-cat="رجالي">رجالي</button><button class="filter" data-cat="حريمي">حريمي</button><button class="filter" data-cat="إكسسوارات">إكسسوارات</button><button class="filter" data-cat="favorites">♡ المفضلة</button></div><div class="grid" id="products" aria-live="polite"></div></section>
 
 <section class="shopping-guide" id="style-guide">
-<div class="guide-head"><div class="kicker" style="color:#98734f">STYLE IT YOUR WAY</div><h2>كوّن إطلالتك على مزاجك</h2><p>ابدأ بقطعة أساسية، زوّد عليها طبقة مناسبة، وبعدها اختار الإضافة اللي تكمل اللوك.</p></div>
+<div class="guide-head"><div class="kicker" style="color:#98734f">STYLE IT YOUR WAY</div><h2>كوّن إطلالتك <span class="accent-word">على مزاجك</span></h2><p>ابدأ بقطعة أساسية، زوّد عليها طبقة مناسبة، وبعدها اختار الإضافة اللي تكمل اللوك.</p></div>
 <div class="guide-grid">
 <article class="guide-card"><div class="guide-number">01 / THE BASE</div><h3>ابدأ بالأساسيات</h3><p>اختار قطعة بسيطة تقدر تلبسها في أكتر من مناسبة وتنسقها بأكتر من شكل.</p><a href="#shop" data-guide-cat="رجالي">اكتشف القطع الرجالي ←</a></article>
 <article class="guide-card"><div class="guide-number">02 / THE LAYER</div><h3>ضيف لمسة مختلفة</h3><p>نسّق القطعة الأساسية مع طبقة تانية عشان تعمل إطلالة متوازنة.</p><a href="#shop" data-guide-cat="حريمي">اكتشف القطع الحريمي ←</a></article>
@@ -311,12 +364,12 @@ html[data-theme="dark"] .checkout-fields input{background:#211d1a}
 <div class="note-card"><b>اختار على راحتك</b><span>قارن بين الأقسام والتفاصيل، واختار القطعة اللي تناسب استخدامك وذوقك.</span></div>
 </div></section>
 
-<section class="story" id="story"><div class="story-image" role="img" aria-label="مساحة عرض أزياء وملابس"></div><div class="story-copy"><div class="kicker">OUR POINT OF VIEW</div><h2>البسها بطريقتك.</h2><p>في الجبلاوي بنحب البساطة اللي ليها شخصية. اختيارات كاجوال تديك مساحة تعبّر عن نفسك كل يوم.</p><a class="cta" href="#shop">شوف التشكيلة ←</a></div></section>
+<section class="story" id="story"><div class="story-image" role="img" aria-label="مساحة عرض أزياء وملابس"></div><div class="story-copy"><div class="kicker">OUR POINT OF VIEW</div><h2>البسها <span class="accent-word">بطريقتك.</span></h2><p>في الجبلاوي بنحب البساطة اللي ليها شخصية. اختيارات كاجوال تديك مساحة تعبّر عن نفسك كل يوم.</p><a class="cta" href="#shop">شوف التشكيلة ←</a></div></section>
 <section class="values"><div class="value"><b>اختيارات كاجوال</b><span>قطع تناسب تفاصيل يومك</span></div><div class="value"><b>تصفح أسهل</b><span>كل التشكيلة في مكان واحد</span></div><div class="value"><b>ستايلك أولاً</b><span>اختار اللي يعبر عنك</span></div></section>
 </main>
 <footer><div class="footer-main"><div><h3>الجبلاوي</h3><p>ملابس كاجوال — ستايل بسيط وحضور مختلف.</p></div><div class="footer-links"><a href="#categories">التصنيفات</a><a href="#shop">التشكيلة</a><a href="#story">عن المتجر</a><a href="#store-policies">السياسات</a></div></div><div class="copyright">© <span id="year"></span> الجبلاوي. جميع الحقوق محفوظة.</div></footer>
 <section class="policy" id="store-policies">
- <div class="policy-inner"><div class="kicker">STORE INFORMATION</div><h2>معلومات الطلب وسياسات المتجر</h2>
+ <div class="policy-inner"><div class="kicker">STORE INFORMATION</div><h2>معلومات الطلب و<span class="accent-word">سياسات المتجر</span></h2>
   <div class="policy-grid">
    <article><h3>الشحن والتوصيل</h3><p>تكلفة ومدة التوصيل بتتأكد معاك قبل اعتماد الطلب حسب المحافظة والعنوان. مفيش رسوم أو مواعيد توصيل مفترضة.</p></article>
    <article><h3>الاستبدال والاسترجاع</h3><p>شروط ومدة الاستبدال أو الاسترجاع لازم تتأكد قبل إتمام الطلب. تواصل مع المتجر لتأكيد الشروط الخاصة بالقطعة قبل الشراء.</p></article>
