@@ -262,7 +262,7 @@ html[data-theme="dark"] .header .links a{color:#f5f1ed;border-color:#333}
    <button class="choice-option" data-choice="finish"><span>اللمسة الأخيرة<small>إكسسوارات تكمل اختيارك</small></span><b>03</b></button>
   </div>
   <div class="choice-display" id="choiceDisplay">
-   <div class="choice-display-copy"><small id="choiceEyebrow">THE DAILY UNIFORM / 01</small><h3 id="choiceTitle">البساطة اللي بتظبط كل يوم.</h3><p id="choiceText">ابدأ بقطعة أساسية سهلة التنسيق، وخلي راحتك جزء من الستايل.</p><a href="#shop" id="choiceLink">اكتشف الاختيارات ←</a></div>
+   <div class="choice-display-copy" aria-live="polite"><small id="choiceEyebrow">THE DAILY UNIFORM / 01</small><h3 id="choiceTitle">البساطة اللي بتظبط كل يوم.</h3><p id="choiceText">ابدأ بقطعة أساسية سهلة التنسيق، وخلي راحتك جزء من الستايل.</p><a href="#shop" id="choiceLink">اكتشف الاختيارات ←</a></div>
   </div>
  </div>
 </section>
@@ -302,6 +302,25 @@ function money(n){return new Intl.NumberFormat("ar-EG").format(n)+" ج.م"}
 function toast(s){let e=document.getElementById("toast");e.textContent=s;e.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove("show"),2100)}
 function render(){let q=document.getElementById("search").value.trim().toLowerCase(),list=products.filter(p=>(category==="all"||(category==="favorites"?favorites.includes(p.id):p.cat===category))&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));let sort=document.getElementById("sort").value;if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"ar"));if(sort==="price")list.sort((a,b)=>a.price-b.price);document.getElementById("productCount").textContent=list.length+" منتجات";document.getElementById("products").innerHTML=list.length?list.map(p=>'<article class="product"><div class="product-image"><img loading="lazy" decoding="async" src="'+p.image+'" alt="'+p.name+'" onerror="this.style.display='none';this.parentElement.classList.add('image-fallback')"><span class="tag">'+p.cat+'</span></div><div class="details"><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="price-row"><span class="price">'+(p.price?money(p.price):"السعر يُضاف لاحقاً")+'</span></div><div class="card-actions"><button class="favorite '+(favorites.includes(p.id)?"active":"")+'" aria-pressed="'+favorites.includes(p.id)+'" onclick="toggleFavorite('+p.id+')">'+(favorites.includes(p.id)?"♥ محفوظ":"♡ حفظ")+'</button><button class="details-btn" onclick="openQuickView('+p.id+')">تفاصيل</button><button class="add" onclick="addToCart('+p.id+')">أضف للسلة</button></div></div></article>').join(""):'<div class="empty">مفيش منتجات مطابقة دلوقتي.</div>'}
 document.querySelectorAll("[data-guide-cat]").forEach(link=>link.addEventListener("click",()=>{category=link.dataset.guideCat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat===category));render()}));
+const stylePresets={
+daily:{eyebrow:"THE DAILY UNIFORM / 01",title:"البساطة اللي بتظبط كل يوم.",text:"ابدأ بقطعة أساسية سهلة التنسيق، وخلي راحتك جزء من الستايل.",image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=85",cat:"رجالي"},
+outing:{eyebrow:"THE CITY EDIT / 02",title:"تفاصيل بسيطة.. حضور أوضح.",text:"اختار قطعة فيها لمسة مختلفة ونسّقها براحتك لخروجة مميزة.",image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=85",cat:"حريمي"},
+finish:{eyebrow:"THE FINISHING TOUCH / 03",title:"التفصيلة الصغيرة بتفرق.",text:"كمّل اختيارك بإضافة بسيطة تدي الإطلالة طابعها الخاص.",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=85",cat:"إكسسوارات"}
+};
+document.querySelectorAll(".choice-option").forEach(button=>{
+button.setAttribute("aria-pressed",String(button.classList.contains("active")));
+button.addEventListener("click",()=>{
+const preset=stylePresets[button.dataset.choice];if(!preset)return;
+document.querySelectorAll(".choice-option").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});
+const display=document.getElementById("choiceDisplay");display.classList.add("is-changing");
+const image=new Image();image.onload=()=>{display.style.backgroundImage="url('"+preset.image+"')";display.classList.remove("is-changing")};image.onerror=()=>display.classList.remove("is-changing");image.src=preset.image;
+document.getElementById("choiceEyebrow").textContent=preset.eyebrow;
+document.getElementById("choiceTitle").textContent=preset.title;
+document.getElementById("choiceText").textContent=preset.text;
+document.getElementById("choiceLink").onclick=()=>{category=preset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat===category));render()};
+});
+});
+
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save("elgablawy-favorites",favorites);render();toast("تم تحديث المفضلة ♥")}
 function addToCart(id){cart[id]=(cart[id]||0)+1;save("elgablawy-cart",cart);renderCart();toast("اتضاف للسلة ✓")}
 function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];save("elgablawy-cart",cart);renderCart()}
