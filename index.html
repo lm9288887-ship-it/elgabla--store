@@ -343,7 +343,8 @@ const products=[
 {id:5,name:"ساعة كلاسيك",cat:"إكسسوارات",price:null,desc:"تفاصيل الخامة والمقاس والتوفر بتتأكد قبل الطلب.",image:""},
 {id:6,name:"حقيبة يومية",cat:"إكسسوارات",price:null,desc:"تفاصيل الخامة والمقاس والتوفر بتتأكد قبل الطلب.",image:""}
 ];
-const STORE_CONFIG={whatsapp:""}; // رقم واتساب المتجر بصيغة دولية بدون + أو مسافات.\nlet category="all",cart=load("elgablawy-cart",{}),favorites=load("elgablawy-favorites",[]);
+const STORE_CONFIG={whatsapp:""}; // رقم واتساب المتجر بصيغة دولية بدون + أو مسافات.
+let category="all",cart=load("elgablawy-cart",{}),favorites=load("elgablawy-favorites",[]);
 function load(k,f){try{return JSON.parse(localStorage.getItem(k)||"null")??f}catch{return f}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function money(n){return new Intl.NumberFormat("ar-EG").format(n)+" ج.م"}
@@ -400,10 +401,10 @@ document.getElementById("placeOrder").onclick=()=>{
  const phone=document.getElementById("customerPhone").value.trim();
  const address=document.getElementById("customerAddress").value.trim();
  if(!name||!phone||!address){toast("كمّل الاسم ورقم الموبايل والعنوان");return}
- if(!/^20\\d{10,11}$/.test(STORE_CONFIG.whatsapp)){toast("رقم واتساب المتجر لسه مش متحدد");return}
+ if(!/^20\d{10,11}$/.test(STORE_CONFIG.whatsapp)){toast("رقم واتساب المتجر لسه مش متحدد");return}
  const rows=entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return p.name+" × "+q+" — "+money(p.price*q)});
  const total=entries.reduce((sum,[id,q])=>sum+products.find(x=>x.id==id).price*q,0);
- const message=["طلب جديد من متجر الجبلاوي","الاسم: "+name,"موبايل العميل: "+phone,"العنوان: "+address,...rows,"الإجمالي: "+money(total)].join("\\n");
+ const message=["طلب جديد من متجر الجبلاوي","الاسم: "+name,"موبايل العميل: "+phone,"العنوان: "+address,...rows,"الإجمالي: "+money(total)].join("\n");
  window.open("https://wa.me/"+STORE_CONFIG.whatsapp+"?text="+encodeURIComponent(message),"_blank","noopener");
 };
 document.getElementById("copyOrder").onclick=async()=>{let lines=Object.entries(cart).map(([id,q])=>products.find(p=>p.id==id).name+" × "+q);if(!lines.length){toast("السلة فاضية");return}try{await navigator.clipboard.writeText("طلب من الجبلاوي:
