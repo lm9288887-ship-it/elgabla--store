@@ -285,7 +285,7 @@ html[data-theme="dark"] .header .links a{color:#f5f1ed;border-color:#333}
 <section class="values"><div class="value"><b>اختيارات كاجوال</b><span>قطع تناسب تفاصيل يومك</span></div><div class="value"><b>تصفح أسهل</b><span>كل التشكيلة في مكان واحد</span></div><div class="value"><b>ستايلك أولاً</b><span>اختار اللي يعبر عنك</span></div></section>
 </main>
 <footer><div class="footer-main"><div><h3>الجبلاوي</h3><p>ملابس كاجوال — ستايل بسيط وحضور مختلف.</p></div><div class="footer-links"><a href="#categories">التصنيفات</a><a href="#shop">التشكيلة</a><a href="#story">عن المتجر</a></div></div><div class="copyright">© <span id="year"></span> الجبلاوي. جميع الحقوق محفوظة.</div></footer>
-<div class="quick-view" id="quickView" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج"><div class="quick-card"><button class="quick-close" id="quickClose" aria-label="إغلاق">✕</button><div class="quick-image-wrap"><img id="quickImage" src="" alt=""><div class="quick-image-fallback" id="quickImageFallback">صورة المنتج الحقيقية تُضاف هنا</div></div><div class="quick-copy"><div class="kicker" style="color:#98734f">ELGABLAWY SELECTION</div><h2 id="quickName"></h2><p id="quickDesc"></p><div class="product-meta"><span><b>القسم</b><em id="quickCategory">—</em></span><span><b>التوفر</b><em>يُؤكد قبل الطلب</em></span><span><b>الخامة والمقاس</b><em>اسأل عن التفاصيل</em></span></div><strong id="quickPrice"></strong><button class="add" id="quickAdd">أضف للسلة</button></div></div></div><div class="drawer" id="drawer"><section class="panel" role="dialog" aria-modal="true" aria-label="سلة المشتريات"><div class="panel-head"><h2>سلة المشتريات</h2><button class="close" id="closeCart" aria-label="إغلاق">✕</button></div><div id="cartItems"></div><div class="total"><span>الإجمالي</span><span id="total">0 ج.م</span></div><p class="note">الأسعار والمنتجات المعروضة تجريبية لحين إدخال بيانات المتجر الفعلية. لا يوجد دفع إلكتروني مفعّل.</p><button class="checkout" id="copyOrder">نسخ ملخص الطلب</button><button class="filter" id="clearCart" style="width:100%;margin-top:9px">إفراغ السلة</button></section></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="quick-view" id="quickView" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج"><div class="quick-card"><button class="quick-close" id="quickClose" aria-label="إغلاق">✕</button><div class="quick-image-wrap"><img id="quickImage" src="" alt=""><div class="quick-image-fallback" id="quickImageFallback">صورة المنتج الحقيقية تُضاف هنا</div></div><div class="quick-copy"><div class="kicker" style="color:#98734f">ELGABLAWY SELECTION</div><h2 id="quickName"></h2><p id="quickDesc"></p><div class="product-meta"><span><b>القسم</b><em id="quickCategory">—</em></span><span><b>التوفر</b><em>يُؤكد قبل الطلب</em></span><span><b>الخامة والمقاس</b><em>اسأل عن التفاصيل</em></span></div><strong id="quickPrice"></strong><button class="add" id="quickAdd">أضف للسلة</button></div></div></div><div class="drawer" id="drawer"><section class="panel" role="dialog" aria-modal="true" aria-label="سلة المشتريات"><div class="panel-head"><h2>سلة المشتريات</h2><button class="close" id="closeCart" aria-label="إغلاق">✕</button></div><div id="cartItems"></div><div class="total"><span>الإجمالي</span><span id="total">0 ج.م</span></div><div class="checkout-fields"><label>الاسم<input id="customerName" autocomplete="name" placeholder="اسمك بالكامل"></label><label>رقم الموبايل<input id="customerPhone" type="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label><label>العنوان<input id="customerAddress" autocomplete="street-address" placeholder="المحافظة والمنطقة والعنوان"></label></div><p class="note">إرسال الطلب هيتفعّل بعد إضافة رقم واتساب المتجر وأسعار المنتجات الحقيقية.</p><button class="checkout" id="placeOrder">إرسال الطلب عبر واتساب</button><button class="filter" id="copyOrder" style="width:100%;margin-top:9px">نسخ ملخص الطلب</button><button class="filter" id="clearCart" style="width:100%;margin-top:9px">إفراغ السلة</button></section></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const products=[
 {id:1,name:"تيشيرت كاجوال",cat:"رجالي",price:null,desc:"تفاصيل الخامة والمقاس والتوفر بتتأكد قبل الطلب.",image:""},
@@ -295,7 +295,7 @@ const products=[
 {id:5,name:"ساعة كلاسيك",cat:"إكسسوارات",price:null,desc:"تفاصيل الخامة والمقاس والتوفر بتتأكد قبل الطلب.",image:""},
 {id:6,name:"حقيبة يومية",cat:"إكسسوارات",price:null,desc:"تفاصيل الخامة والمقاس والتوفر بتتأكد قبل الطلب.",image:""}
 ];
-let category="all",cart=load("elgablawy-cart",{}),favorites=load("elgablawy-favorites",[]);
+const STORE_CONFIG={whatsapp:""}; // رقم واتساب المتجر بصيغة دولية بدون + أو مسافات.\nlet category="all",cart=load("elgablawy-cart",{}),favorites=load("elgablawy-favorites",[]);
 function load(k,f){try{return JSON.parse(localStorage.getItem(k)||"null")??f}catch{return f}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function money(n){return new Intl.NumberFormat("ar-EG").format(n)+" ج.م"}
@@ -332,6 +332,21 @@ document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=
 document.getElementById("search").addEventListener("input",render);document.getElementById("sort").addEventListener("change",render);
 document.getElementById("quickClose").onclick=closeQuickView;document.getElementById("quickView").addEventListener("click",e=>{if(e.target.id==="quickView")closeQuickView()});function openCart(){lastFocused=document.activeElement;document.getElementById("drawer").classList.add("open");document.body.classList.add("modal-open");document.getElementById("closeCart").focus()}function closeCart(){document.getElementById("drawer").classList.remove("open");if(!document.getElementById("quickView").classList.contains("open"))document.body.classList.remove("modal-open");if(lastFocused)lastFocused.focus()}document.getElementById("openCart").onclick=openCart;document.getElementById("closeCart").onclick=closeCart;document.getElementById("drawer").addEventListener("click",e=>{if(e.target.id==="drawer")closeCart()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeQuickView()}});
 document.getElementById("clearCart").onclick=()=>{cart={};save("elgablawy-cart",cart);renderCart();toast("السلة اتفضّت")};
+
+document.getElementById("placeOrder").onclick=()=>{
+ const entries=Object.entries(cart).filter(([id])=>products.some(p=>p.id===Number(id)));
+ if(!entries.length){toast("السلة فاضية");return}
+ if(entries.some(([id])=>!Number(products.find(p=>p.id==id).price))){toast("الأسعار الحقيقية لسه مش متضافة");return}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ if(!name||!phone||!address){toast("كمّل الاسم ورقم الموبايل والعنوان");return}
+ if(!/^20\\d{10,11}$/.test(STORE_CONFIG.whatsapp)){toast("رقم واتساب المتجر لسه مش متحدد");return}
+ const rows=entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return p.name+" × "+q+" — "+money(p.price*q)});
+ const total=entries.reduce((sum,[id,q])=>sum+products.find(x=>x.id==id).price*q,0);
+ const message=["طلب جديد من متجر الجبلاوي","الاسم: "+name,"موبايل العميل: "+phone,"العنوان: "+address,...rows,"الإجمالي: "+money(total)].join("\\n");
+ window.open("https://wa.me/"+STORE_CONFIG.whatsapp+"?text="+encodeURIComponent(message),"_blank","noopener");
+};
 document.getElementById("copyOrder").onclick=async()=>{let lines=Object.entries(cart).map(([id,q])=>products.find(p=>p.id==id).name+" × "+q);if(!lines.length){toast("السلة فاضية");return}try{await navigator.clipboard.writeText("طلب من الجبلاوي:
 "+lines.join("
 ")+"
@@ -500,3 +515,9 @@ document.getElementById("year").textContent=new Date().getFullYear();render();re
 </script>
 
 </body></html>
+<style>
+.checkout-fields{display:grid;gap:10px;margin:16px 0}
+.checkout-fields label{display:grid;gap:6px;font-size:12px;color:var(--brown)}
+.checkout-fields input{width:100%;min-width:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:5px;padding:11px 12px}
+html[data-theme="dark"] .checkout-fields input{background:#211d1a}
+</style>
