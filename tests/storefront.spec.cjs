@@ -122,12 +122,22 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await themeToggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(themeToggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(themeToggle).toHaveAttribute('data-state', 'dark');
+  await expect(themeToggle.locator('.theme-thumb')).toBeVisible();
+  await expect(themeToggle.locator('.theme-pixel-icon--moon span')).toHaveCount(49);
+  await expect(themeToggle.locator('.theme-pixel-icon--sun span')).toHaveCount(49);
   await expect(themeToggle).toBeVisible();
+  await page.waitForTimeout(620);
+  const darkThumbLeft = await themeToggle.locator('.theme-thumb').evaluate(el => el.getBoundingClientRect().left - el.closest('#themeToggle').getBoundingClientRect().left);
   await expect(page.locator('#mainNav')).toHaveClass(/is-open/);
   await themeToggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
   await expect(themeToggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(themeToggle).toHaveAttribute('data-state', 'light');
+  await page.waitForTimeout(620);
+  const lightThumbLeft = await themeToggle.locator('.theme-thumb').evaluate(el => el.getBoundingClientRect().left - el.closest('#themeToggle').getBoundingClientRect().left);
+  expect(lightThumbLeft).toBeGreaterThan(darkThumbLeft + 24);
   if (await page.locator('#mainNav').evaluate(el => el.classList.contains('is-open'))) await page.locator('#menuToggle').click();
 
   // Cart drawer and its touch fields remain available.

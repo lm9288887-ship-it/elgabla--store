@@ -38,6 +38,10 @@ check(missingAnchors.length === 0, 'Broken in-page anchors: ' + missingAnchors.j
 check(/id=["']categories["'][^>]*>/.test(html), 'The category filter target #categories is missing.');
 check(!/\.legacy-hero[^}]*#categories[^}]*display\s*:\s*none/i.test(html), '#categories must not be hidden with the legacy sections.');
 check(/<meta name="theme-color" content="#ffffff">/.test(html), 'Light theme-color must stay white.');
+check(html.includes('id="themeToggle"') && html.includes('aria-pressed="false"') && html.includes('data-state="light"'), 'The dark/light toggle must expose its initial accessible switch state.');
+check(html.includes('theme-pixel-icon--moon') && html.includes('theme-pixel-icon--sun'), 'The toggle must include pixel moon and sun icons.');
+check(html.includes('pixel-reform') && html.includes('prefers-reduced-motion:reduce'), 'Pixel toggle animation must respect reduced motion settings.');
+check(html.includes('translateX(40px)') && html.includes('theme-thumb'), 'The 3D toggle thumb must slide between light and dark positions.');
 check(/class="rack-preview-bar"[\s\S]*class="rack-view-switch"/.test(html), 'The rack Front/Back switch must live in the preview bar below the rail.');
 check(/touch-action\s*:\s*pan-y pinch-zoom/i.test(html), 'The product rail must preserve vertical touch scrolling and pinch zoom.');
 
