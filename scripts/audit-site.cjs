@@ -43,6 +43,8 @@ check(html.includes('mix-blend-mode:normal!important') && html.includes('.rack-p
 check(html.includes('background:#faf9f6!important') && html.includes('.editorial-rack.closet-layout .rack-visual'), 'Light-mode hoodie stage must remain a neutral light surface.');
 check(html.includes('.rack-meta-guide') && html.includes('grid-template-columns:minmax(0,1fr) 112px'), 'Rack instructions and view controls must have separated responsive layout.');
 check(html.includes('.rack-meta{width:min(1320px,calc(100% - 10vw))!important;margin:0 auto 12px!important;box-sizing:border-box}'), 'Rack meta instructions must remain within the page width.');
+check(html.includes('max-width:100vw!important;min-width:0!important') && html.includes('overflow-x:clip!important;overflow-y:visible!important'), 'The wardrobe section must stay within the viewport without clipping its lower rail.');
+check(html.includes('.editorial-rack.closet-layout .rack-track{') && html.includes('overflow-x:auto!important;overflow-y:hidden!important'), 'The hoodie rail must scroll internally inside the contained section.');
 check(html.includes('grid-template-areas:"counter progress drop products"') && html.includes('grid-template-areas:"counter progress products" "drop drop drop"'), 'The lower rack rail must wrap into a defined mobile grid.');
 check(html.includes('grid-template-rows:auto auto') && html.includes('.header>.actions{grid-column:1/-1!important;grid-row:2!important'), 'Mobile header must separate the brand row from search and cart.');
 check(html.includes('id="themeToggle"') && html.includes('aria-pressed="false"') && html.includes('data-state="light"'), 'The dark/light toggle must expose its initial accessible switch state.');

@@ -111,11 +111,14 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
     const meta = document.querySelector('.rack-meta').getBoundingClientRect();
     const guide = document.querySelector('.rack-meta-guide').getBoundingClientRect();
     return {
+      section:rect('.editorial-rack.closet-layout'),
       meta:{left:meta.left,right:meta.right},guide:{left:guide.left,right:guide.right},
       preview:rect('.rack-preview-bar'),bottom:rect('.rack-bottom'),buttonRects,
       viewport:document.documentElement.clientWidth
     };
   });
+  expect(rackUiBounds.section.left).toBeGreaterThanOrEqual(0);
+  expect(rackUiBounds.section.right).toBeLessThanOrEqual(rackUiBounds.viewport);
   expect(rackUiBounds.meta.left).toBeGreaterThanOrEqual(0);
   expect(rackUiBounds.meta.right).toBeLessThanOrEqual(rackUiBounds.viewport);
   expect(rackUiBounds.guide.left).toBeGreaterThanOrEqual(rackUiBounds.meta.left);
