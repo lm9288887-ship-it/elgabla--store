@@ -257,7 +257,7 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await page.goto('./404.html', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle(/الصفحة مش موجودة/);
   await page.locator('[data-return-home]').click();
-  await expect(page).toHaveURL(/\\/elgabla--store\\/#home$/);
+  await expect(page).toHaveURL(url => url.pathname === '/elgabla--store/' && url.hash === '#home');
   await expect(page.locator('#home')).toBeVisible();
 
   // Attach the actual console/network audit for later inspection in Actions artifacts.

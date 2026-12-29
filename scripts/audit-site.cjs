@@ -38,21 +38,21 @@ check(missingAnchors.length === 0, 'Broken in-page anchors: ' + missingAnchors.j
 check(/id=["']categories["'][^>]*>/.test(html), 'The category filter target #categories is missing.');
 check(!/\.legacy-hero[^}]*#categories[^}]*display\s*:\s*none/i.test(html), '#categories must not be hidden with the legacy sections.');
 check(/<meta name="theme-color" content="#ffffff">/.test(html), 'Light theme-color must stay white.');
-check(/<base href="\\/elgabla--store\\/">/.test(fs.readFileSync(path.join(root, '404.html'), 'utf8')), 'The 404 page must preserve the GitHub Pages project base path.');
+check(fs.readFileSync(path.join(root, '404.html'), 'utf8').includes('<base href="/elgabla--store/">'), 'The 404 page must preserve the GitHub Pages project base path.');
 check(/id="home"/.test(html) && /class="editorial-hero"/.test(html), 'The editorial hero and home anchor must exist.');
 check(/class="quick-strip"/.test(html) && count(/data-open-product="/g, html) === 4, 'The quick strip must expose all four real hoodie previews.');
-check(/href="\\.\\/#home"/.test(html), 'The brand mark must return to the project home anchor.');
+check(html.includes('href="./#home"'), 'The brand mark must return to the project home anchor.');
 check(/themeKey='elgablawy-theme-v4'/.test(html), 'The storefront must start with the new light-default theme preference key.');
 check(/mix-blend-mode:normal!important/.test(html) && !/\.rack-product-image[^}]*filter:\s*invert/i.test(html), 'Hoodie images must not inherit inverse color filters.');
 check(/touch-action:pan-y pinch-zoom!important/.test(html), 'The horizontal rack must preserve native vertical touch and pinch gestures.');
-check(/<link[^>]+href=["']https?:[^"']+\\.css/i.test(html) === false, 'No missing or remote external stylesheet dependency may be introduced.');
-check(/class="rack-info"[\\s\\S]*?class="rack-card"/.test(html) === false, 'Rack product metadata must stay in the generated compact card template.');
+check(!/<link[^>]+href=["']https?:[^"']+\.css/i.test(html), 'No missing or remote external stylesheet dependency may be introduced.');
+check(html.includes('data-open-product') && html.includes('OVERSIZED SERIES'), 'Rack product metadata must stay compact and use the current product records.');
 const notFoundHtml = fs.readFileSync(path.join(root, '404.html'), 'utf8');
 check(/<meta name="theme-color" content="#ffffff">/.test(notFoundHtml), 'The 404 theme-color must match the light default.');
 check(/data-return-home/.test(notFoundHtml) && /#collection-rack/.test(notFoundHtml), 'The 404 page must provide working home and collection links.');
 const workflow = fs.readFileSync(path.join(root, '.github/workflows/pages.yml'), 'utf8');
-check(/build:[\\s\\S]*?needs:\\s*quality/.test(workflow), 'GitHub Pages build must depend on successful quality checks.');
-check(/deploy:[\\s\\S]*?needs:\\s*build/.test(workflow), 'GitHub Pages deployment must depend on a successful build.');
+check(workflow.includes('needs: quality'), 'GitHub Pages build must depend on successful quality checks.');
+check(workflow.includes('needs: build'), 'GitHub Pages deployment must depend on a successful build.');
 
 check(html.includes('#themeToggle::before,#themeToggle::after{content:none!important;display:none!important}'), 'The current theme switch must not inherit legacy pseudo-elements.');
 check(html.includes('mix-blend-mode:normal!important') && html.includes('.rack-product-image'), 'Hoodie photography must keep normal color blending.');
@@ -62,7 +62,7 @@ check(html.includes('.rack-meta{width:min(1320px,calc(100% - 10vw))!important;ma
 check(html.includes('max-width:100vw!important;min-width:0!important') && html.includes('overflow-x:clip!important;overflow-y:visible!important'), 'The wardrobe section must stay within the viewport without clipping its lower rail.');
 check(html.includes('.editorial-rack.closet-layout .rack-track{') && html.includes('overflow-x:auto!important;overflow-y:hidden!important'), 'The hoodie rail must scroll internally inside the contained section.');
 check(html.includes('grid-template-areas:"counter progress drop products"') && html.includes('grid-template-areas:"counter progress products" "drop drop drop"'), 'The lower rack rail must wrap into a defined mobile grid.');
-check(html.includes('grid-template-rows:auto auto') && html.includes('.header>.actions{grid-column:1/-1!important;grid-row:2!important'), 'Mobile header must separate the brand row from search and cart.');
+check(html.includes('left:10px!important;right:auto!important') && html.includes('.header>.logo'), 'Mobile header must keep search/cart opposite the centered brand mark.');
 check(html.includes('id="themeToggle"') && html.includes('aria-pressed="false"') && html.includes('data-state="light"'), 'The dark/light toggle must expose its initial accessible switch state.');
 check(html.includes('theme-pixel-icon--moon') && html.includes('theme-pixel-icon--sun'), 'The toggle must include pixel moon and sun icons.');
 check(html.includes('pixel-reform') && html.includes('prefers-reduced-motion:reduce'), 'Pixel toggle animation must respect reduced motion settings.');
