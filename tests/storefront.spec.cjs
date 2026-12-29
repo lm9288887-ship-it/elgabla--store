@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('GitHub Pages routes, media, interactions, console/network and responsive layout', async ({ page }, testInfo) => {
-  const errors = { page: [], console: [], failedRequests: [], badResponses: [], externalFailures: [], imageFailures: [] };
+  const errors = { page: [], console: [], warnings: [], failedRequests: [], badResponses: [], externalFailures: [], imageFailures: [] };
   const base = new URL('http://127.0.0.1:4173/elgabla--store/');
   const isFirstParty = value => {
     try { return new URL(value).origin === base.origin; } catch { return false; }
@@ -10,9 +10,10 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   page.on('pageerror', error => errors.page.push(error.message));
   page.on('console', message => {
     if (message.type() === 'error') errors.console.push(message.text());
+    if (message.type() === 'warning') errors.warnings.push(message.text());
   });
   page.on('requestfailed', request => {
-    const item = { url: request.url(), error: request.failure()?.errorText || 'request failed' };
+    const item = { url: request.url(), resourceType: request.resourceType(), error: request.failure()?.errorText || 'request failed' };
     (isFirstParty(request.url()) ? errors.failedRequests : errors.externalFailures).push(item);
   });
   page.on('response', response => {
@@ -20,12 +21,12 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
       errors.imageFailures.push({ status: response.status(), url: response.url() });
     }
     if (response.status() < 400) return;
-    const item = { status: response.status(), url: response.url() };
+    const item = { status: response.status(), url: response.url(), resourceType: response.request().resourceType() };
     (isFirstParty(response.url()) ? errors.badResponses : errors.externalFailures).push(item);
   });
   page.on('requestfailed', request => {
     if (request.resourceType() === 'image' && isFirstParty(request.url())) {
-      errors.imageFailures.push({ status: 'request-failed', url: request.url(), error: request.failure()?.errorText || 'request failed' });
+      errors.imageFailures.push({ status: 'request-failed', url: request.url(), resourceType: request.resourceType(), error: request.failure()?.errorText || 'request failed' });
     }
   });
 
@@ -36,6 +37,9 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await expect(page.locator('.quick-strip__item')).toHaveCount(4);
   await expect(page.locator('.editorial-hero')).toBeVisible();
   await expect(page.locator('.editorial-hero__actions a')).toHaveCount(2);
+  const watermarkOpacity = await page.locator('.editorial-hero').evaluate(el => Number(getComputedStyle(el, '::before').opacity));
+  expect(watermarkOpacity, 'Light editorial watermark opacity').toBeGreaterThanOrEqual(0.03);
+  expect(watermarkOpacity, 'Light editorial watermark opacity').toBeLessThanOrEqual(0.05);
 
 
 
@@ -69,6 +73,13 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
 
 
   await expect(page.locator('#categories .filter')).toHaveCount(5);
+
+  // Search must narrow the actual product cards and restore the full collection when cleared.
+  await page.locator('#search').fill('Heather Grey');
+  await expect(page.locator('#products .product')).toHaveCount(1);
+  await expect(page.locator('#products .product h3').first()).toContainText('Heather Grey');
+  await page.locator('#search').fill('');
+  await expect(page.locator('#products .product')).toHaveCount(4);
 
   // Every literal in-page link must point to a real element.
   const brokenAnchors = await page.locator('a[href^="#"]').evaluateAll(links =>
@@ -156,6 +167,17 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await page.locator('#viewFront').click();
   await expect(page.locator('.rack-view-switch')).toHaveAttribute('data-active', 'front');
   const firstRackCard = page.locator('.rack-card').first();
+  if (!testInfo.project.use.isMobile) {
+    await firstRackCard.scrollIntoViewIfNeeded();
+    const dragBox = await firstRackCard.boundingBox();
+    const scrollBeforeDrag = await page.locator('.rack-track').evaluate(el => el.scrollLeft);
+    await page.mouse.move(dragBox.x + dragBox.width / 2, dragBox.y + dragBox.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(dragBox.x + dragBox.width / 2 - 26, dragBox.y + dragBox.height / 2, { steps: 4 });
+    await page.mouse.up();
+    await expect(page.locator('#quickView'), 'Dragging across a rack item must not open product details').not.toHaveClass(/open/);
+    await expect.poll(() => page.locator('.rack-track').evaluate(el => el.scrollLeft)).toBeGreaterThan(scrollBeforeDrag);
+  }
   if (testInfo.project.use.isMobile) {
     await firstRackCard.scrollIntoViewIfNeeded();
     const cardBox = await firstRackCard.boundingBox();
@@ -280,6 +302,8 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   expect(errors.failedRequests, 'Failed first-party requests').toEqual([]);
   expect(errors.badResponses, 'First-party HTTP errors').toEqual([]);
   expect(errors.imageFailures, 'Image 404/HTTP failures').toEqual([]);
-  const jsConsoleErrors = errors.console.filter(message => !/Failed to load resource|net::ERR_/i.test(message));
-  expect(jsConsoleErrors, 'JavaScript console errors').toEqual([]);
+  const failedExternalAssets = errors.externalFailures.filter(item => ['image', 'font', 'stylesheet', 'script'].includes(item.resourceType));
+  expect(failedExternalAssets, 'External image/font/style/script HTTP or network failures').toEqual([]);
+  expect(errors.warnings, 'Browser console warnings').toEqual([]);
+  expect(errors.console, 'Browser console errors').toEqual([]);
 });

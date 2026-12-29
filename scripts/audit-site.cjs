@@ -11,6 +11,7 @@ check(/^<!doctype html>/i.test(html.trimStart()), 'index.html must start with an
 check(count(/<html\b/gi, html) === 1 && count(/<\/html>/gi, html) === 1, 'Expected exactly one html root.');
 check(count(/<head\b/gi, html) === 1 && count(/<\/head>/gi, html) === 1, 'Expected exactly one head element.');
 check(count(/<body\b/gi, html) === 1 && count(/<\/body>/gi, html) === 1, 'Expected exactly one body element.');
+check(count(/<main\b/gi, html) === 1 && count(/<\/main>/gi, html) === 1, 'Expected exactly one semantic main element.');
 
 const htmlEnd = html.toLowerCase().lastIndexOf('</html>');
 check(htmlEnd >= 0 && html.slice(htmlEnd + 7).trim() === '', 'No content may appear after </html>.');
@@ -38,6 +39,7 @@ check(missingAnchors.length === 0, 'Broken in-page anchors: ' + missingAnchors.j
 check(/id=["']categories["'][^>]*>/.test(html), 'The category filter target #categories is missing.');
 check(!/\.legacy-hero[^}]*#categories[^}]*display\s*:\s*none/i.test(html), '#categories must not be hidden with the legacy sections.');
 check(/<meta name="theme-color" content="#ffffff">/.test(html), 'Light theme-color must stay white.');
+check(html.includes('opacity:.04;\\n background-image:radial-gradient(circle,rgba(50,54,45,.9)') && html.includes('html[data-theme="dark"] .editorial-hero::before{opacity:.04}'), 'The editorial watermark must stay subtle (4%) in both themes.');
 check(fs.readFileSync(path.join(root, '404.html'), 'utf8').includes('<base href="/elgabla--store/">'), 'The 404 page must preserve the GitHub Pages project base path.');
 check(/id="home"/.test(html) && /class="editorial-hero"/.test(html), 'The editorial hero and home anchor must exist.');
 check(/class="quick-strip"/.test(html) && count(/data-open-product="/g, html) === 4, 'The quick strip must expose all four real hoodie previews.');
@@ -45,6 +47,8 @@ check(html.includes('href="./#home"'), 'The brand mark must return to the projec
 check(/themeKey='elgablawy-theme-v4'/.test(html), 'The storefront must start with the new light-default theme preference key.');
 check(/mix-blend-mode:normal!important/.test(html) && !/\.rack-product-image[^}]*filter:\s*invert/i.test(html), 'Hoodie images must not inherit inverse color filters.');
 check(/touch-action:pan-y pinch-zoom!important/.test(html), 'The horizontal rack must preserve native vertical touch and pinch gestures.');
+check(html.includes('if(hasMoved)suppressClickUntil=Date.now()+500'), 'A drag past the movement threshold must suppress the synthetic click that follows pointer release.');
+check(html.includes('document.getElementById("search").addEventListener("input",render)'), 'The product search input must be connected to the catalogue renderer.');
 check(!/<link[^>]+href=["']https?:[^"']+\.css/i.test(html), 'No missing or remote external stylesheet dependency may be introduced.');
 check(html.includes('data-open-product') && html.includes('OVERSIZED SERIES'), 'Rack product metadata must stay compact and use the current product records.');
 const notFoundHtml = fs.readFileSync(path.join(root, '404.html'), 'utf8');
