@@ -37,6 +37,12 @@ check(missingAnchors.length === 0, 'Broken in-page anchors: ' + missingAnchors.j
 
 check(/id=["']categories["'][^>]*>/.test(html), 'The category filter target #categories is missing.');
 check(!/\.legacy-hero[^}]*#categories[^}]*display\s*:\s*none/i.test(html), '#categories must not be hidden with the legacy sections.');
+check(/<meta name="theme-color" content="#ffffff">/.test(html), 'Light theme-color must stay white.');
+check(/class="rack-preview-bar"[\s\S]*class="rack-view-switch"/.test(html), 'The rack Front/Back switch must live in the preview bar below the rail.');
+check(/touch-action\s*:\s*pan-y pinch-zoom/i.test(html), 'The product rail must preserve vertical touch scrolling and pinch zoom.');
+check(/\.header\s*>\.logo\s*\{[^}]*grid-column:\s*2/s.test(html), 'Desktop header logo must occupy the centered grid column.');
+check(/\.header\s*>\.actions\s*\{[^}]*grid-column:\s*1/s.test(html), 'Header search/cart group must sit opposite the navigation.');
+
 
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)];
 for (const [i, match] of scripts.entries()) {

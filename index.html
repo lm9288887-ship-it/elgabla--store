@@ -852,10 +852,62 @@ html[data-theme="dark"] .theme-toggle[aria-pressed="true"]::after{background:#46
   #categories,#shop,#story,#store-policies{scroll-margin-top:124px}
 }
 </style>
+
+<style id="allaaq-header-rack-final">
+/* ALLAQA-inspired final layout: centered mark, balanced RTL groups, no wrapping. */
+@media(min-width:801px){
+  .header{display:grid!important;direction:ltr!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center;gap:clamp(14px,2vw,28px);padding-inline:clamp(24px,5vw,76px)}
+  .header>.logo{grid-column:2!important;grid-row:1!important;justify-self:center!important;white-space:nowrap;text-align:center;position:relative;z-index:2}
+  .header>.links{grid-column:3!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center;flex-flow:row nowrap;gap:clamp(14px,1.8vw,25px);white-space:nowrap;direction:rtl;min-width:0}
+  .header>.actions{grid-column:1!important;grid-row:1!important;justify-self:start!important;display:flex!important;align-items:center;flex-flow:row nowrap;gap:8px;white-space:nowrap;direction:rtl;min-width:0;width:auto}
+  .header>.menu-toggle{display:none!important}
+  .header .search{width:clamp(120px,14vw,180px);min-width:110px;flex:0 1 auto}
+  .header .cart{white-space:nowrap;flex:0 0 auto}
+  .header .links .theme-toggle{flex:0 0 auto;white-space:nowrap}
+}
+@media(max-width:800px){
+  .header{display:flex!important;position:sticky;top:0;direction:ltr!important;flex-flow:row nowrap!important;justify-content:space-between!important;align-items:center;gap:8px;padding:9px 12px;min-height:60px;overflow:visible}
+  .header>.logo{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;order:2;z-index:2;white-space:nowrap;font-size:19px;letter-spacing:-.6px;text-align:center;max-width:34vw}
+  .header>.logo small{font-size:8px;letter-spacing:2.4px}
+  .header>.actions{order:1!important;position:relative;z-index:3;display:flex!important;flex-flow:row nowrap!important;align-items:center;gap:4px;width:auto!important;min-width:0;flex:0 1 auto!important;margin:0}
+  .header .search{width:64px!important;min-width:56px!important;max-width:72px;flex:0 1 64px!important;padding:8px 6px!important;font-size:10px!important;border-radius:2px}
+  .header .cart{height:36px;min-height:36px;padding:0 8px!important;font-size:10px!important;flex:0 0 auto;white-space:nowrap}
+  .header>.menu-toggle{order:3!important;display:flex!important;position:relative;z-index:3;flex:0 0 34px;width:34px;height:34px;margin:0;align-items:center;justify-content:center}
+  .header>.links{position:absolute!important;top:calc(100% + 1px)!important;left:10px!important;right:10px!important;display:none!important;grid-column:auto!important;grid-row:auto!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:8px!important;margin:0;white-space:normal!important;direction:rtl!important;background:#fff;border:1px solid #ededeb;box-shadow:0 14px 32px #00000012;z-index:12}
+  .header>.links.is-open{display:flex!important}
+  .header>.links>a{padding:11px 12px;border-bottom:1px solid #eeeeec}
+  .header>.links .theme-toggle{align-self:flex-start;width:auto!important;min-width:0!important;height:auto!important;min-height:36px;padding:8px 12px!important;margin:8px 8px 2px;display:flex!important;align-items:center;gap:7px;font-size:11px!important}
+  .header>.links .theme-toggle span{display:inline!important}
+}
+@media(max-width:360px){
+  .header{padding-inline:9px;gap:5px}
+  .header>.logo{font-size:17px;max-width:31vw}
+  .header .search{width:54px!important;min-width:48px!important;flex-basis:54px!important}
+  .header .cart{padding-inline:6px!important;font-size:9px!important}
+}
+html:not([data-theme="dark"]) .editorial-rack.closet-layout{background-color:#fff!important;background-image:radial-gradient(circle,rgba(18,18,18,.035) .65px,transparent .8px)!important;background-size:24px 24px!important}
+.rack-track{direction:ltr;touch-action:pan-y pinch-zoom!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scroll-padding-inline:10vw;cursor:grab}
+.rack-card{direction:rtl}
+.rack-track.is-dragging{cursor:grabbing}
+.rack-preview-bar{max-width:1320px;margin:2px auto 10px;padding:0 2vw;display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
+.rack-preview-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rack-preview-copy span{font:8px Arial,sans-serif;letter-spacing:1.5px;color:#999}
+.rack-preview-copy strong{color:#222;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48vw}
+.rack-preview-bar .rack-view-switch{margin:0;flex:0 0 auto}
+html[data-theme="dark"] .rack-preview-copy span{color:#9ca995}
+html[data-theme="dark"] .rack-preview-copy strong{color:#f2f5eb}
+@media(max-width:800px){
+  .rack-preview-bar{margin:2px 5vw 10px;padding:0;gap:8px}
+  .rack-preview-copy strong{max-width:48vw;font-size:10px}
+  .rack-preview-bar .rack-view-button{padding:7px 12px}
+}
+@media(prefers-reduced-motion:reduce){.rack-track{scroll-behavior:auto!important}.rack-preview-bar .rack-view-button{transition:none!important}}
+</style>
+
 </head>
 <body>
 <div class="announcement">الجبلاوي — اختيارات كاجوال لحضور مختلف</div>
-<header class="header"><a class="logo" href="#" style="text-decoration:none">الجبلاوي<small>CASUAL WEAR</small></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button><nav class="links" id="mainNav"><a href="#categories">التصنيفات</a><a href="#shop">التشكيلة</a><a href="#story">عن الجبلاوي</a></nav><div class="actions"><input class="search" id="search" type="search" placeholder="ابحث عن قطعة..." aria-label="ابحث عن منتج"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن">☾ <span>الوضع الداكن</span></button><button class="cart" id="openCart" aria-haspopup="dialog" aria-controls="drawer">السلة · <span id="count" aria-live="polite">0</span></button></div></header>
+<header class="header"><a class="logo" href="#" style="text-decoration:none">الجبلاوي<small>CASUAL WEAR</small></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button><nav class="links" id="mainNav"><a href="#categories">التصنيفات</a><a href="#shop">التشكيلة</a><a href="#story">عن الجبلاوي</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن">☾ <span>الوضع الداكن</span></button></nav><div class="actions"><input class="search" id="search" type="search" placeholder="ابحث عن قطعة..." aria-label="ابحث عن منتج"><button class="cart" id="openCart" aria-haspopup="dialog" aria-controls="drawer">السلة · <span id="count" aria-live="polite">0</span></button></div></header>
 <main>
 <section class="editorial-rack closet-layout" id="collection-rack" aria-label="خزانة الجبلاوي">
  <div class="closet-header">
@@ -868,14 +920,17 @@ html[data-theme="dark"] .theme-toggle[aria-pressed="true"]::after{background:#46
    <h1 id="rackTitle">هوديز <em>على مزاجك.</em></h1>
    <p>أربع ألوان، اختار القطعة اللي شبهك.</p>
   </div>
-  <div class="rack-view-switch" role="group" aria-label="زاوية عرض القطع">
-   <button type="button" class="rack-view-button is-active" id="viewFront" aria-pressed="true">الأمام</button>
-   <button type="button" class="rack-view-button" id="viewBack" aria-pressed="false">الخلف</button>
-  </div>
  </div>
  <div class="rack-meta"><span id="rackMicro">01 — HOODIE COLLECTION</span><span>HOVER TO TURN <i>·</i> DRAG TO EXPLORE</span></div>
  <div class="rack-track" id="rackTrack" tabindex="0" aria-label="اسحب لاستعراض الهوديز المعلّقة">
   <div class="rack-rail" aria-hidden="true"></div>
+ </div>
+ <div class="rack-preview-bar" aria-label="معاينة القطعة المختارة">
+  <div class="rack-preview-copy"><span>معاينة القطعة النشطة</span><strong id="rackPreviewName">Heather Grey Oversized Hoodie</strong></div>
+  <div class="rack-view-switch" role="group" aria-label="زاوية عرض القطعة المختارة">
+   <button type="button" class="rack-view-button is-active" id="viewFront" aria-pressed="true">الأمام</button>
+   <button type="button" class="rack-view-button" id="viewBack" aria-pressed="false">الخلف</button>
+  </div>
  </div>
  <div class="rack-bottom">
   <span id="rackCounter">01 / 04</span>
@@ -1164,7 +1219,7 @@ const hanger='<svg class="rack-hanger" viewBox="0 0 100 66" aria-hidden="true"><
 const sizeByProduct=new Map();
 track.innerHTML='<div class="rack-rail" aria-hidden="true"></div>'+items.map((p,i)=>'<article class="rack-card" data-id="'+p.id+'" tabindex="0" aria-label="اختيار '+esc(p.name)+'"><div class="rack-hanger-wrap">'+hanger+'</div><div class="rack-visual"><div class="garment-shell"><div class="garment-face garment-front"><img class="rack-product-image" src="'+p.image+'" alt="'+esc(p.name)+' — الواجهة الأمامية" loading="lazy" decoding="async"></div><div class="garment-face garment-back"><img class="rack-product-image" src="'+(p.backImage||p.image)+'" alt="'+esc(p.name)+' — الواجهة الخلفية" loading="lazy" decoding="async"></div></div></div><div class="rack-info"><b>'+esc(p.name)+'</b><small>ELG / 0'+(i+1)+'</small></div><div class="rack-size" role="group" aria-label="اختار المقاس">'+['S','M','L','XL'].map((z,j)=>'<button type="button" data-size="'+z+'" aria-pressed="'+(j===1)+'">'+z+'</button>').join('')+'<button type="button" class="rack-add">أضف للسلة +</button></div></article>').join('');
 const cards=[...track.querySelectorAll('.rack-card')];cards.forEach((card,index)=>{card.style.setProperty('--item-index',index);card.querySelectorAll('.rack-product-image').forEach(img=>img.addEventListener('error',()=>{img.remove();card.querySelector('.rack-visual').classList.add('image-missing');card.querySelector('.rack-visual').setAttribute('aria-label','صورة المنتج لم تُنشر بعد')},{once:true}))});let updateRaf=0;
-const update=()=>{const center=track.scrollLeft+track.clientWidth/2;let best=0,dist=Infinity;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-center);if(d<dist){dist=d;best=i}});cards.forEach((c,i)=>c.classList.toggle('is-active',i===best));if(cards[best]){document.getElementById('rackMicro').textContent=String(best+1).padStart(2,'0')+' — HOODIE COLLECTION';document.getElementById('rackCounter').textContent=String(best+1).padStart(2,'0')+' / 04';document.getElementById('rackProgress').style.width=((best+1)/4*100)+'%'}};
+const update=()=>{const center=track.scrollLeft+track.clientWidth/2;let best=0,dist=Infinity;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-center);if(d<dist){dist=d;best=i}});cards.forEach((c,i)=>c.classList.toggle('is-active',i===best));if(cards[best]){document.getElementById('rackMicro').textContent=String(best+1).padStart(2,'0')+' — HOODIE COLLECTION';document.getElementById('rackCounter').textContent=String(best+1).padStart(2,'0')+' / 04';document.getElementById('rackProgress').style.width=((best+1)/4*100)+'%';document.getElementById('rackPreviewName').textContent=cards[best].querySelector('.rack-info b').textContent}};
 const select=card=>{const id=Number(card.dataset.id);track.querySelectorAll('.rack-card').forEach(c=>c.classList.toggle('is-active',c===card));card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'});openQuickView(id)};
 track.addEventListener('scroll',()=>{if(!updateRaf)updateRaf=requestAnimationFrame(()=>{update();updateRaf=0})},{passive:true});
 cards.forEach(card=>{let size='M';sizeByProduct.set(Number(card.dataset.id),size);card.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();size=b.dataset.size;sizeByProduct.set(Number(card.dataset.id),size);card.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));card.querySelector('.rack-add').addEventListener('click',e=>{e.stopPropagation();addToCart(Number(card.dataset.id),size);openCart()});card.addEventListener('click',e=>{if(e.target.closest('button')||Date.now()<suppressClickUntil)return;select(card)});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(card)}})});
@@ -1175,7 +1230,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let down=fa
 const nearest=()=>{const center=track.scrollLeft+track.clientWidth/2;let target=0,dist=Infinity;cards.forEach(c=>{const pos=c.offsetLeft+c.offsetWidth/2,d=Math.abs(pos-center);if(d<dist){dist=d;target=pos-track.clientWidth/2}});return Math.max(0,Math.min(track.scrollWidth-track.clientWidth,target))};
 const settle=()=>{cancelAnimationFrame(inertia);if(reduced){track.scrollLeft=nearest();return}const from=track.scrollLeft,to=nearest(),delta=to-from;let t0;const animate=t=>{if(!t0)t0=t;const p=Math.min(1,(t-t0)/360);track.scrollLeft=from+delta*(1-Math.pow(1-p,4));if(p<1)inertia=requestAnimationFrame(animate)};inertia=requestAnimationFrame(animate)};
 track.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;cancelAnimationFrame(inertia);cancelAnimationFrame(wheelFrame);down=true;hasMoved=false;lastX=e.clientX;lastY=e.clientY;startX=e.clientX;startY=e.clientY;lastT=performance.now();velocity=0;dragCard=e.target.closest('.rack-card');bagDragging=false;track.classList.add('is-dragging');track.setPointerCapture(e.pointerId)});
-track.addEventListener('pointermove',e=>{if(!down)return;const now=performance.now(),dt=Math.max(1,now-lastT),dx=e.clientX-lastX,dy=e.clientY-startY;if(Math.abs(e.clientX-startX)>7||Math.abs(dy)>7)hasMoved=true;if(e.pointerType==='mouse'&&dragCard&&!bagDragging&&dy>55&&dy>Math.abs(e.clientX-startX)*1.12){bagDragging=true;hasMoved=true;dragCard.classList.add('is-being-dragged');document.getElementById('collection-rack').classList.add('is-bag-dragging')}if(bagDragging){dragCard.style.setProperty('--pull-y',Math.min(42,Math.max(0,dy-38))+'px')}else{track.scrollLeft-=dx;velocity=(-dx/dt)*16}lastX=e.clientX;lastY=e.clientY;lastT=now});
+track.addEventListener('pointermove',e=>{if(!down)return;const now=performance.now(),dt=Math.max(1,now-lastT),dx=e.clientX-lastX,dy=e.clientY-startY;if(Math.abs(e.clientX-startX)>10||Math.abs(dy)>10)hasMoved=true;if(e.pointerType==='mouse'&&dragCard&&!bagDragging&&dy>55&&dy>Math.abs(e.clientX-startX)*1.12){bagDragging=true;hasMoved=true;dragCard.classList.add('is-being-dragged');document.getElementById('collection-rack').classList.add('is-bag-dragging')}if(bagDragging){dragCard.style.setProperty('--pull-y',Math.min(42,Math.max(0,dy-38))+'px')}else{track.scrollLeft-=dx;velocity=(-dx/dt)*16}lastX=e.clientX;lastY=e.clientY;lastT=now});
 const cleanupBagDrag=()=>{if(dragCard){dragCard.classList.remove('is-being-dragged');dragCard.style.removeProperty('--pull-y')}document.getElementById('collection-rack').classList.remove('is-bag-dragging');bagDragging=false;dragCard=null};
 const release=e=>{if(!down)return;down=false;track.classList.remove('is-dragging');if(bagDragging&&dragCard){const zone=document.getElementById('rackDropZone').getBoundingClientRect(),valid=e&&e.clientY>=zone.top-20&&e.clientY<=zone.bottom+20&&e.clientX>=zone.left-20&&e.clientX<=zone.right+20;const id=Number(dragCard.dataset.id);cleanupBagDrag();if(valid){suppressClickUntil=Date.now()+650;addToCart(id,sizeByProduct.get(id)||'M');openCart()}else settle();return}const tappedCard=dragCard&&!hasMoved?dragCard:null;dragCard=null;if(tappedCard){suppressClickUntil=Date.now()+500;select(tappedCard);return}if(reduced){settle();return}let v=Math.max(-24,Math.min(24,velocity));const glide=()=>{if(Math.abs(v)<.35){settle();return}track.scrollLeft-=v*16;v*=.91;inertia=requestAnimationFrame(glide)};inertia=requestAnimationFrame(glide)};
 track.addEventListener('pointerup',release);track.addEventListener('pointercancel',()=>{if(!down)return;down=false;track.classList.remove('is-dragging');cleanupBagDrag();settle()});track.addEventListener('lostpointercapture',()=>{if(!down)return;down=false;track.classList.remove('is-dragging');cleanupBagDrag();settle()});

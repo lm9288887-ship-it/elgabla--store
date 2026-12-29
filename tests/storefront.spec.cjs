@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('GitHub Pages routes, media, interactions, console/network and responsive layout', async ({ page }, testInfo) => {
-  const errors = { page: [], console: [], failedRequests: [], badResponses: [], externalFailures: [] };
+  const errors = { page: [], console: [], failedRequests: [], badResponses: [], externalFailures: [], imageFailures: [] };
   const base = new URL('http://127.0.0.1:4173/elgabla--store/');
   const isFirstParty = value => {
     try { return new URL(value).origin === base.origin; } catch { return false; }
@@ -16,9 +16,15 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
     (isFirstParty(request.url()) ? errors.failedRequests : errors.externalFailures).push(item);
   });
   page.on('response', response => {
+    if (response.request().resourceType() === 'image' && response.status() >= 400) {
+      errors.imageFailures.push({ status: response.status(), url: response.url() });
+    }
     if (response.status() < 400) return;
     const item = { status: response.status(), url: response.url() };
     (isFirstParty(response.url()) ? errors.badResponses : errors.externalFailures).push(item);
+  });
+  page.on('requestfailed', request => {
+    if (request.resourceType() === 'image') errors.imageFailures.push({ status: 'request-failed', url: request.url(), error: request.failure()?.errorText || 'request failed' });
   });
 
   await page.goto('./#categories', { waitUntil: 'domcontentloaded' });
@@ -40,15 +46,51 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await page.locator('#categories [data-cat="all"]').click();
   await expect(page.locator('#products .product')).toHaveCount(4);
 
+  // Header remains balanced and single-row at the requested mobile and desktop widths.
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await page.evaluate(() => {
+      const box = selector => { const r = document.querySelector(selector).getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,centerX:(r.left+r.right)/2}; };
+      const rows = selector => [...document.querySelector(selector).children].filter(el => getComputedStyle(el).display !== 'none').map(el => el.getBoundingClientRect().top);
+      return {header:box('.header'),logo:box('.header>.logo'),actions:box('.header>.actions'),menu:box('.header>.menu-toggle'),links:box('.header>.links'),actionRows:rows('.header>.actions'),linkRows:rows('.header>.links')};
+    });
+    expect(Math.abs(layout.logo.centerX - width/2), 'Centered logo at '+width+'px').toBeLessThanOrEqual(2);
+    expect(layout.actions.left).toBeGreaterThanOrEqual(layout.header.left);
+    expect(layout.actions.right).toBeLessThan(layout.logo.left);
+    expect(layout.actionRows.every(y => Math.abs(y-layout.actionRows[0]) <= 1), 'Search/cart must not wrap at '+width+'px').toBe(true);
+    if(width===390){
+      expect(layout.menu.left).toBeGreaterThan(layout.logo.right);
+      expect(layout.links.bottom-layout.links.top).toBeLessThanOrEqual(1);
+    }else{
+      expect(layout.links.left).toBeGreaterThan(layout.logo.right);
+      expect(layout.linkRows.every(y => Math.abs(y-layout.linkRows[0]) <= 1), 'Desktop nav must stay on one row').toBe(true);
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.locator('.rack-track').evaluate(el => getComputedStyle(el).touchAction)).toMatch(/pan-y/);
+  const previewPlacement = await page.locator('.rack-view-switch').evaluate(el => {
+    const rail = document.getElementById('rackTrack').getBoundingClientRect(), toggle = el.getBoundingClientRect();
+    return { parent: el.parentElement.className, top: toggle.top, bottom: toggle.bottom, railBottom: rail.bottom };
+  });
+  expect(previewPlacement.parent).toBe('rack-preview-bar');
+  expect(previewPlacement.top).toBeGreaterThanOrEqual(previewPlacement.railBottom - 1);
+
   // Rack front/back switch and product quick view.
   await page.locator('#viewBack').click();
   await expect(page.locator('.rack-view-switch')).toHaveAttribute('data-active', 'back');
   await page.locator('#viewFront').click();
   await expect(page.locator('.rack-view-switch')).toHaveAttribute('data-active', 'front');
-  await page.locator('.rack-card').first().click();
+  const firstRackCard = page.locator('.rack-card').first();
+  if (testInfo.project.use.isMobile) {
+    const cardBox = await firstRackCard.boundingBox();
+    await page.touchscreen.tap(cardBox.x + cardBox.width / 2, cardBox.y + Math.min(150, cardBox.height / 2));
+  } else {
+    await firstRackCard.click();
+  }
   await expect(page.locator('#quickView')).toHaveClass(/open/);
   await page.locator('#quickBack').click();
   await expect(page.locator('.quick-view-switch')).toHaveAttribute('data-active', 'back');
+  await expect(page.locator('.quick-view-switch').locator('xpath=..')).toHaveClass(/quick-image-wrap/);
   await page.locator('#quickClose').click();
   await expect(page.locator('#quickView')).not.toHaveClass(/open/);
 
@@ -58,6 +100,7 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await expect(page.locator('#themeToggle')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#themeToggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
   await expect(page.locator('#themeToggle')).toHaveAttribute('aria-pressed', 'false');
 
   // Cart drawer and its touch fields remain available.
@@ -101,12 +144,13 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(40);
     const metrics = await page.evaluate(() => ({
-      viewport: window.innerWidth,
+      viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
+      bodyViewport: document.body.clientWidth,
       body: document.body.scrollWidth
-    }));
-    expect(metrics.document, 'Horizontal document overflow at ' + width + 'px: ' + JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.viewport + 1);
-    expect(metrics.body, 'Body horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.viewport + 1);
+}));
+    expect(metrics.document, 'Horizontal document overflow at ' + width + 'px: ' + JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.viewport);
+    expect(metrics.body, 'Body horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.bodyViewport);
   }
   await page.setViewportSize(original);
 
@@ -118,6 +162,7 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   expect(errors.page, 'Uncaught page errors').toEqual([]);
   expect(errors.failedRequests, 'Failed first-party requests').toEqual([]);
   expect(errors.badResponses, 'First-party HTTP errors').toEqual([]);
+  expect(errors.imageFailures, 'Image 404/HTTP failures').toEqual([]);
   const jsConsoleErrors = errors.console.filter(message => !/Failed to load resource|net::ERR_/i.test(message));
   expect(jsConsoleErrors, 'JavaScript console errors').toEqual([]);
 });

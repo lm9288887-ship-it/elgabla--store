@@ -41,7 +41,7 @@ npm run audit
 npm run test:e2e
 ```
 
-تستخدم اختبارات CI مسارًا محليًا يحاكي عنوان المشروع `/elgabla--store/`، وتفحص Chromium بملفي تعريف Desktop Chrome وDesktop Edge، وChromium بمحاكاة Android، وWebKit بمحاكاة iPhone (Safari engine). ملف Edge يستخدم محرك Chromium وملف تعريف Edge، وليس تثبيت Microsoft Edge الرسمي.، بما في ذلك أخطاء JavaScript وطلبات الشبكة من نفس النطاق، الصور المحلية، روابط الأقسام، التفاعلات، والتمرير الأفقي عبر أحجام مختلفة.
+تستخدم اختبارات CI مسارًا محليًا يحاكي عنوان المشروع `/elgabla--store/`، وتفحص Chromium بملفي تعريف Desktop Chrome وDesktop Edge، وChromium بمحاكاة Android، وWebKit بمحاكاة iPhone (Safari engine). ملف Edge يستخدم محرك Chromium وملف تعريف Edge، وليس تثبيت Microsoft Edge الرسمي.، بما في ذلك أخطاء JavaScript وطلبات الشبكة والصور 404، الصور المحلية، روابط الأقسام، فتح تفاصيل الهودي بالنقر واللمس، توازن الهيدر عند 390px و1280px، والتمرير الأفقي عبر أحجام مختلفة.
 
 ## النشر على GitHub Pages
 
