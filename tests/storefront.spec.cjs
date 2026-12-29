@@ -81,6 +81,32 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await page.locator('#search').fill('');
   await expect(page.locator('#products .product')).toHaveCount(4);
 
+
+  // Search overlay matches Arabic color aliases and numeric product codes.
+  await page.locator('#searchOpen').click();
+  await expect(page.locator('#searchOverlay')).toHaveClass(/open/);
+  await page.locator('#search').fill('102');
+  await expect(page.locator('#searchResults .search-result')).toHaveCount(1);
+  await expect(page.locator('#searchResults')).toContainText('Royal Blue');
+  await page.locator('#search').fill('رمادي');
+  await expect(page.locator('#searchResults .search-result')).toHaveCount(1);
+  await page.locator('#searchResults .search-result').click();
+  await expect(page.locator('#quickView')).toHaveClass(/open/);
+  await expect(page.locator('#quickName')).toContainText('Heather Grey');
+  await page.locator('#quickClose').click();
+  await expect(page.locator('#categories')).toHaveCSS('overflow-x', 'auto');
+  await expect(page.locator('#collectionSeason')).toContainText('شتاء 2027 · 4 قطع');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /assets\\/hoodies\\/heather-grey-front\\.webp/);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  await page.evaluate(() => addToCart(101, 'M'));
+  await expect(page.locator('#toast')).toHaveClass(/show/);
+  await page.locator('#toastCart').click();
+  await expect(page.locator('#drawer')).toHaveClass(/open/);
+  await expect(page.locator('#cartItems .cart-line')).toHaveCount(1);
+  await page.locator('#closeCart').click();
+  await page.locator('#products .product-image img').evaluateAll(images => images.forEach(img => { img.loading='eager'; }));
+  await expect.poll(() => page.locator('#products .product-image.is-loaded').count()).toBe(4);
+
   // Every literal in-page link must point to a real element.
   const brokenAnchors = await page.locator('a[href^="#"]').evaluateAll(links =>
     links.map(link => link.getAttribute('href'))

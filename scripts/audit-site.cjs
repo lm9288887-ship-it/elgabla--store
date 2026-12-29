@@ -90,6 +90,16 @@ check(/\.header\s*>\.logo\s*\{[^}]*grid-column:\s*2/s.test(html), 'Desktop heade
 check(/\.header\s*>\.actions\s*\{[^}]*grid-column:\s*1/s.test(html), 'Header search/cart group must sit opposite the navigation.');
 
 
+
+check(/class="category-chip-viewport"[^>]*>[\\s\\S]*id="categories"[^>]*class="controls category-chips"/.test(html), 'Category chips must use an internal horizontal scroll viewport.');
+check(/id="searchOverlay"/.test(html) && /id="searchOpen"/.test(html) && /id="searchResults"/.test(html), 'Command search overlay and result surface are required.');
+check(html.includes('String(p.id).includes(q)') && html.includes('رمادي grey heather'), 'Search must match product names, colors, and product codes.');
+check(/@keyframes hoodieShimmer/.test(html) && /\.product-image::after/.test(html) && /is-loaded/.test(html), 'Product image skeleton shimmer and loaded state are required.');
+check(/property="og:url"/.test(html) && /property="og:image"/.test(html) && /name="twitter:card"/.test(html), 'Homepage social sharing metadata must include canonical URL and local product image.');
+check(/id="collectionSeason"/.test(html) && /شتاء 2027 · 4 قطع/.test(html), 'Collection season and product counter must be present below the rack.');
+check(/id="toastCart"/.test(html) && /function toast\(s\)/.test(html), 'Add-to-cart toast must expose a direct cart action.');
+check(/id="quickFront"/.test(html) && /id="quickBack"/.test(html) && /id="quickSize"/.test(html) && /id="quickAdd"/.test(html), 'Front/back, size, and add controls must remain in product details.');
+
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)];
 for (const [i, match] of scripts.entries()) {
   try { new Function(match[1]); }
