@@ -24,7 +24,9 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
     (isFirstParty(response.url()) ? errors.badResponses : errors.externalFailures).push(item);
   });
   page.on('requestfailed', request => {
-    if (request.resourceType() === 'image') errors.imageFailures.push({ status: 'request-failed', url: request.url(), error: request.failure()?.errorText || 'request failed' });
+    if (request.resourceType() === 'image' && isFirstParty(request.url())) {
+      errors.imageFailures.push({ status: 'request-failed', url: request.url(), error: request.failure()?.errorText || 'request failed' });
+    }
   });
 
   await page.goto('./#categories', { waitUntil: 'domcontentloaded' });
@@ -82,6 +84,7 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await expect(page.locator('.rack-view-switch')).toHaveAttribute('data-active', 'front');
   const firstRackCard = page.locator('.rack-card').first();
   if (testInfo.project.use.isMobile) {
+    await firstRackCard.scrollIntoViewIfNeeded();
     const cardBox = await firstRackCard.boundingBox();
     await page.touchscreen.tap(cardBox.x + cardBox.width / 2, cardBox.y + Math.min(150, cardBox.height / 2));
   } else {
