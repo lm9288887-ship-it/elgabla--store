@@ -299,6 +299,10 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await page.locator('[data-return-home]').click();
   await expect(page).toHaveURL(url => url.pathname === '/elgabla--store/' && url.hash === '#home');
   await expect(page.locator('#home')).toBeVisible();
+  await page.goto('./404.html', { waitUntil: 'domcontentloaded' });
+  await page.locator('a[href="./#categories"]').click();
+  await expect(page).toHaveURL(url => url.pathname === '/elgabla--store/' && url.hash === '#categories');
+  await expect(page.locator('#categories')).toBeVisible();
 
   // Attach the actual console/network audit for later inspection in Actions artifacts.
   await testInfo.attach('browser-network-console-diagnostics.json', {
