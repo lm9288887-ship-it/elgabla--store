@@ -106,6 +106,8 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await themeToggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(themeToggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(themeToggle).toBeVisible();
+  await expect(page.locator('#mainNav')).toHaveClass(/is-open/);
   await themeToggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
