@@ -94,14 +94,17 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await page.locator('#quickClose').click();
   await expect(page.locator('#quickView')).not.toHaveClass(/open/);
 
-  // Theme control must change once per click and retain the existing light/dark feature.
-  await page.locator('#themeToggle').click();
+  // Theme control now lives with the navigation; open the mobile menu before using it.
+  const themeToggle = page.locator('#themeToggle');
+  if (!(await themeToggle.isVisible())) await page.locator('#menuToggle').click();
+  await themeToggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('#themeToggle')).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('#themeToggle').click();
+  await expect(themeToggle).toHaveAttribute('aria-pressed', 'true');
+  await themeToggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
-  await expect(page.locator('#themeToggle')).toHaveAttribute('aria-pressed', 'false');
+  await expect(themeToggle).toHaveAttribute('aria-pressed', 'false');
+  if (await page.locator('#mainNav').evaluate(el => el.classList.contains('is-open'))) await page.locator('#menuToggle').click();
 
   // Cart drawer and its touch fields remain available.
   await page.locator('#openCart').click();
