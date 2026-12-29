@@ -175,7 +175,7 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
   const lightImagePaint = await page.locator('.rack-product-image').first().evaluate(img => {
     const image = getComputedStyle(img), stage = getComputedStyle(img.closest('.rack-visual'));
-    const channels = stage.backgroundColor.match(/[\\d.]+/g)?.map(Number) || [];
+    const channels = stage.backgroundColor.match(/[\d.]+/g)?.map(Number) || [];
     return {filter:image.filter,blend:image.mixBlendMode,background:stage.backgroundColor,channels};
   });
   expect(lightImagePaint.filter).not.toContain('invert(');
