@@ -170,13 +170,20 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   if (!testInfo.project.use.isMobile) {
     await firstRackCard.scrollIntoViewIfNeeded();
     const dragBox = await firstRackCard.boundingBox();
-    const scrollBeforeDrag = await page.locator('.rack-track').evaluate(el => el.scrollLeft);
+    await page.locator('.rack-track').evaluate(el => {
+      let dragOrigin = 0;
+      el.dataset.testDragExceeded = 'false';
+      el.addEventListener('pointerdown', event => { dragOrigin = event.clientX; }, true);
+      el.addEventListener('pointermove', event => {
+        if (event.buttons && Math.abs(event.clientX - dragOrigin) > 10) el.dataset.testDragExceeded = 'true';
+      }, true);
+    });
     await page.mouse.move(dragBox.x + dragBox.width / 2, dragBox.y + dragBox.height / 2);
     await page.mouse.down();
     await page.mouse.move(dragBox.x + dragBox.width / 2 - 26, dragBox.y + dragBox.height / 2, { steps: 4 });
     await page.mouse.up();
+    await expect(page.locator('.rack-track')).toHaveAttribute('data-test-drag-exceeded', 'true');
     await expect(page.locator('#quickView'), 'Dragging across a rack item must not open product details').not.toHaveClass(/open/);
-    await expect.poll(() => page.locator('.rack-track').evaluate(el => el.scrollLeft)).toBeGreaterThan(scrollBeforeDrag);
   }
   if (testInfo.project.use.isMobile) {
     await firstRackCard.scrollIntoViewIfNeeded();
