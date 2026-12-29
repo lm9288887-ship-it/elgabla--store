@@ -76,13 +76,18 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
     });
     expect(Math.abs(layout.logo.centerX - width/2), 'Centered logo at '+width+'px').toBeLessThanOrEqual(2);
     expect(layout.actions.left).toBeGreaterThanOrEqual(layout.header.left);
-    expect(layout.actions.right).toBeLessThan(layout.logo.left);
+    expect(layout.actions.right).toBeLessThanOrEqual(layout.header.right);
     expect(layout.actionRows.every(y => Math.abs(y-layout.actionRows[0]) <= 1), 'Search/cart must not wrap at '+width+'px').toBe(true);
     if(width===390){
       expect(layout.menu.left).toBeGreaterThan(layout.logo.right);
+      expect(layout.actions.top).toBeGreaterThan(layout.logo.bottom + 2);
+      expect(layout.actions.right-layout.actions.left).toBeGreaterThan(width * 0.72);
       expect(layout.links.bottom-layout.links.top).toBeLessThanOrEqual(1);
     }else{
+      expect(layout.actions.right).toBeLessThan(layout.logo.left);
       expect(layout.links.left).toBeGreaterThan(layout.logo.right);
+      expect(layout.links.left-layout.logo.right).toBeGreaterThanOrEqual(16);
+      expect(layout.logo.left-layout.actions.right).toBeGreaterThanOrEqual(16);
       expect(layout.links.right).toBeLessThanOrEqual(layout.header.right);
       expect(layout.linkRows.every(y => Math.abs(y-layout.linkRows[0]) <= 1), 'Desktop nav must stay on one row').toBe(true);
     }
@@ -95,6 +100,33 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   });
   expect(previewPlacement.parent).toBe('rack-preview-bar');
   expect(previewPlacement.top).toBeGreaterThanOrEqual(previewPlacement.railBottom - 1);
+  const rackUiBounds = await page.evaluate(() => {
+    const rect = selector => {
+      const r = document.querySelector(selector).getBoundingClientRect();
+      return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
+    };
+    const buttonRects = [...document.querySelectorAll('#viewFront,#viewBack')].map(el => {
+      const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width};
+    });
+    const meta = document.querySelector('.rack-meta').getBoundingClientRect();
+    const guide = document.querySelector('.rack-meta-guide').getBoundingClientRect();
+    return {
+      meta:{left:meta.left,right:meta.right},guide:{left:guide.left,right:guide.right},
+      preview:rect('.rack-preview-bar'),bottom:rect('.rack-bottom'),buttonRects,
+      viewport:document.documentElement.clientWidth
+    };
+  });
+  expect(rackUiBounds.meta.left).toBeGreaterThanOrEqual(0);
+  expect(rackUiBounds.meta.right).toBeLessThanOrEqual(rackUiBounds.viewport);
+  expect(rackUiBounds.guide.left).toBeGreaterThanOrEqual(rackUiBounds.meta.left);
+  expect(rackUiBounds.guide.right).toBeLessThanOrEqual(rackUiBounds.meta.right);
+  expect(rackUiBounds.preview.left).toBeGreaterThanOrEqual(0);
+  expect(rackUiBounds.preview.right).toBeLessThanOrEqual(rackUiBounds.viewport);
+  expect(rackUiBounds.buttonRects.every(r => r.width >= 42 && r.left >= rackUiBounds.preview.left && r.right <= rackUiBounds.preview.right)).toBe(true);
+  expect(rackUiBounds.bottom.left).toBeGreaterThanOrEqual(0);
+  expect(rackUiBounds.bottom.right).toBeLessThanOrEqual(rackUiBounds.viewport);
+  expect(rackUiBounds.bottom.height).toBeGreaterThan(40);
+
 
   // Rack front/back switch and product quick view.
   await page.locator('#viewBack').click();
@@ -122,6 +154,14 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await themeToggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(themeToggle).toHaveAttribute('aria-pressed', 'true');
+  const darkImagePaint = await page.locator('.rack-product-image').first().evaluate(img => {
+    const image = getComputedStyle(img), stage = getComputedStyle(img.closest('.rack-visual'));
+    return {filter:image.filter,blend:image.mixBlendMode,background:stage.backgroundColor,before:getComputedStyle(document.querySelector('#themeToggle'),'::before').content,after:getComputedStyle(document.querySelector('#themeToggle'),'::after').content};
+  });
+  expect(darkImagePaint.filter).not.toContain('invert(');
+  expect(darkImagePaint.blend).toBe('normal');
+  expect(darkImagePaint.before).toBe('none');
+  expect(darkImagePaint.after).toBe('none');
   await expect(themeToggle).toHaveAttribute('data-state', 'dark');
   await expect(themeToggle.locator('.theme-thumb')).toBeVisible();
   await expect(themeToggle.locator('.theme-pixel-icon--moon span')).toHaveCount(49);
@@ -133,6 +173,15 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await themeToggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
+  const lightImagePaint = await page.locator('.rack-product-image').first().evaluate(img => {
+    const image = getComputedStyle(img), stage = getComputedStyle(img.closest('.rack-visual'));
+    const channels = stage.backgroundColor.match(/[\\d.]+/g)?.map(Number) || [];
+    return {filter:image.filter,blend:image.mixBlendMode,background:stage.backgroundColor,channels};
+  });
+  expect(lightImagePaint.filter).not.toContain('invert(');
+  expect(lightImagePaint.blend).toBe('normal');
+  expect(lightImagePaint.channels.length).toBeGreaterThanOrEqual(3);
+  expect(Math.min(...lightImagePaint.channels.slice(0,3))).toBeGreaterThanOrEqual(240);
   await expect(themeToggle).toHaveAttribute('aria-pressed', 'false');
   await expect(themeToggle).toHaveAttribute('data-state', 'light');
   await page.waitForTimeout(620);

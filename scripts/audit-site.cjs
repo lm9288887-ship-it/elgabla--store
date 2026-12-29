@@ -38,6 +38,12 @@ check(missingAnchors.length === 0, 'Broken in-page anchors: ' + missingAnchors.j
 check(/id=["']categories["'][^>]*>/.test(html), 'The category filter target #categories is missing.');
 check(!/\.legacy-hero[^}]*#categories[^}]*display\s*:\s*none/i.test(html), '#categories must not be hidden with the legacy sections.');
 check(/<meta name="theme-color" content="#ffffff">/.test(html), 'Light theme-color must stay white.');
+check(html.includes('#themeToggle::before,#themeToggle::after{content:none!important;display:none!important}'), 'The current theme switch must not inherit legacy pseudo-elements.');
+check(html.includes('mix-blend-mode:normal!important') && html.includes('.rack-product-image'), 'Hoodie photography must keep normal color blending.');
+check(html.includes('background:#faf9f6!important') && html.includes('.editorial-rack.closet-layout .rack-visual'), 'Light-mode hoodie stage must remain a neutral light surface.');
+check(html.includes('.rack-meta-guide') && html.includes('grid-template-columns:minmax(0,1fr) 112px'), 'Rack instructions and view controls must have separated responsive layout.');
+check(html.includes('grid-template-areas:"counter progress drop products"') && html.includes('grid-template-areas:"counter progress products" "drop drop drop"'), 'The lower rack rail must wrap into a defined mobile grid.');
+check(html.includes('grid-template-rows:auto auto') && html.includes('.header>.actions{grid-column:1/-1!important;grid-row:2!important'), 'Mobile header must separate the brand row from search and cart.');
 check(html.includes('id="themeToggle"') && html.includes('aria-pressed="false"') && html.includes('data-state="light"'), 'The dark/light toggle must expose its initial accessible switch state.');
 check(html.includes('theme-pixel-icon--moon') && html.includes('theme-pixel-icon--sun'), 'The toggle must include pixel moon and sun icons.');
 check(html.includes('pixel-reform') && html.includes('prefers-reduced-motion:reduce'), 'Pixel toggle animation must respect reduced motion settings.');
