@@ -53,8 +53,10 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
     await page.setViewportSize({ width, height: 900 });
     const layout = await page.evaluate(() => {
       const box = selector => { const r = document.querySelector(selector).getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,centerX:(r.left+r.right)/2}; };
-      const rows = selector => [...document.querySelector(selector).children].filter(el => getComputedStyle(el).display !== 'none').map(el => el.getBoundingClientRect().top);
-      return {header:box('.header'),logo:box('.header>.logo'),actions:box('.header>.actions'),menu:box('.header>.menu-toggle'),links:box('.header>.links'),actionRows:rows('.header>.actions'),linkRows:rows('.header>.links')};
+      const rowCenters = selector => [...document.querySelector(selector).children].filter(el => getComputedStyle(el).display !== 'none').map(el => {
+        const r = el.getBoundingClientRect(); return (r.top + r.bottom) / 2;
+      });
+      return {header:box('.header'),logo:box('.header>.logo'),actions:box('.header>.actions'),menu:box('.header>.menu-toggle'),links:box('.header>.links'),actionRows:rowCenters('.header>.actions'),linkRows:rowCenters('.header>.links')};
     });
     expect(Math.abs(layout.logo.centerX - width/2), 'Centered logo at '+width+'px').toBeLessThanOrEqual(2);
     expect(layout.actions.left).toBeGreaterThanOrEqual(layout.header.left);
@@ -65,6 +67,7 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
       expect(layout.links.bottom-layout.links.top).toBeLessThanOrEqual(1);
     }else{
       expect(layout.links.left).toBeGreaterThan(layout.logo.right);
+      expect(layout.links.right).toBeLessThanOrEqual(layout.header.right);
       expect(layout.linkRows.every(y => Math.abs(y-layout.linkRows[0]) <= 1), 'Desktop nav must stay on one row').toBe(true);
     }
   }
