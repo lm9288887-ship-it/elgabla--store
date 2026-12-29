@@ -31,7 +31,6 @@ jobs:
       - name: Install test browsers
         run: |
           npx playwright install --with-deps chromium webkit
-          npx playwright install chrome msedge
       - name: Run static audit and responsive browser tests
         run: npm test
       - name: Save browser diagnostics

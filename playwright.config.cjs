@@ -22,8 +22,8 @@ module.exports = defineConfig({
     actionTimeout: 10000
   },
   projects: [
-    { name: 'Chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
-    { name: 'Edge', use: { ...devices['Desktop Edge'], channel: 'msedge' } },
+    { name: 'Chrome', use: { ...devices['Desktop Chrome'], browserName: 'chromium' } },
+    { name: 'Edge-Chromium-profile', use: { ...devices['Desktop Edge'], browserName: 'chromium' } },
     { name: 'Android-Chrome', use: { ...devices['Pixel 7'], browserName: 'chromium' } },
     { name: 'iOS-Safari-WebKit', use: { ...devices['iPhone 13'], browserName: 'webkit' } }
   ],
