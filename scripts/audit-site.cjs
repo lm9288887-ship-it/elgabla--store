@@ -91,7 +91,7 @@ check(/\.header\s*>\.actions\s*\{[^}]*grid-column:\s*1/s.test(html), 'Header sea
 
 
 
-check(/class="category-chip-viewport"[^>]*>[\\s\\S]*id="categories"[^>]*class="controls category-chips"/.test(html), 'Category chips must use an internal horizontal scroll viewport.');
+check(html.includes('class="category-chip-viewport"') && html.includes('class="controls category-chips" id="categories"'), 'Category chips must use an internal horizontal scroll viewport.');
 check(/id="searchOverlay"/.test(html) && /id="searchOpen"/.test(html) && /id="searchResults"/.test(html), 'Command search overlay and result surface are required.');
 check(html.includes('String(p.id).includes(q)') && html.includes('رمادي grey heather'), 'Search must match product names, colors, and product codes.');
 check(/@keyframes hoodieShimmer/.test(html) && /\.product-image::after/.test(html) && /is-loaded/.test(html), 'Product image skeleton shimmer and loaded state are required.');

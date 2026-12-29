@@ -75,11 +75,13 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await expect(page.locator('#categories .filter')).toHaveCount(5);
 
   // Search must narrow the actual product cards and restore the full collection when cleared.
+  await page.locator('#searchOpen').click();
   await page.locator('#search').fill('Heather Grey');
   await expect(page.locator('#products .product')).toHaveCount(1);
   await expect(page.locator('#products .product h3').first()).toContainText('Heather Grey');
   await page.locator('#search').fill('');
   await expect(page.locator('#products .product')).toHaveCount(4);
+  await page.locator('#searchClose').click();
 
 
   // Search overlay matches Arabic color aliases and numeric product codes.
@@ -96,7 +98,7 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await page.locator('#quickClose').click();
   await expect(page.locator('#categories')).toHaveCSS('overflow-x', 'auto');
   await expect(page.locator('#collectionSeason')).toContainText('شتاء 2027 · 4 قطع');
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /assets\\/hoodies\\/heather-grey-front\\.webp/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://lm9288887-ship-it.github.io/elgabla--store/assets/hoodies/heather-grey-front.webp');
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
   await page.evaluate(() => addToCart(101, 'M'));
   await expect(page.locator('#toast')).toHaveClass(/show/);
