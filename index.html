@@ -1383,6 +1383,14 @@ update();requestAnimationFrame(()=>{const first=cards[0];if(first)track.scrollLe
   };
   if(immediate||reduced)finish();else hideTimer=setTimeout(finish,100);
  };
+ const place=(el,width,height)=>{
+  const rect=el.getBoundingClientRect();
+  const safeX=Math.max(width/2+12,Math.min(innerWidth-width/2-12,rect.left+rect.width/2));
+  let top=rect.top-height-13,below=top<10;
+  if(below)top=rect.bottom+13;
+  top=Math.max(8,Math.min(innerHeight-height-8,top));
+  tip.style.left=safeX+'px';tip.style.top=top+'px';tip.classList.toggle('is-below',below);
+ };
  const show=el=>{
   clearTimeout(hideTimer);if(!el||!el.isConnected)return;
   const wasVisible=visible,previous=wasVisible?tip.getBoundingClientRect():null,d=describe(el);
@@ -1395,10 +1403,7 @@ update();requestAnimationFrame(()=>{const first=cards[0];if(first)track.scrollLe
   if(wasVisible&&previous){tip.style.width=Math.max(90,previous.width)+'px';tip.style.height=Math.max(38,previous.height)+'px'}
   else{tip.style.width=width+'px';tip.style.height=height+'px'}
   tip.style.visibility='visible';tip.setAttribute('aria-hidden','false');
-  const rect=el.getBoundingClientRect(),safeX=Math.max(width/2+12,Math.min(innerWidth-width/2-12,rect.left+rect.width/2));
-  let top=rect.top-height-13,below=top<10;if(below)top=rect.bottom+13;
-  top=Math.max(8,Math.min(innerHeight-height-8,top));
-  tip.style.left=safeX+'px';tip.style.top=top+'px';tip.classList.toggle('is-below',below);
+  place(el,width,height);
   if(!wasVisible){tip.classList.add('is-visible');visible=true}
   requestAnimationFrame(()=>{tip.style.width=width+'px';tip.style.height=height+'px';if(wasVisible)tip.classList.add('is-visible')});
  };
@@ -1414,7 +1419,11 @@ update();requestAnimationFrame(()=>{const first=cards[0];if(first)track.scrollLe
  document.addEventListener('focusin',event=>{const el=event.target.closest?.('[data-tip]');if(el)show(el);else hide(false)});
  document.addEventListener('focusout',event=>{const el=event.target.closest?.('[data-tip]');if(el&&active===el)hide(false)});
  document.addEventListener('keydown',event=>{if(event.key==='Escape')hide(true)});
- addEventListener('scroll',()=>hide(true),{passive:true,capture:true});
+ addEventListener('scroll',()=>{
+  if(visible&&active&&document.activeElement===active){
+   const r=tip.getBoundingClientRect();place(active,r.width,r.height);
+  }else hide(true);
+ },{passive:true,capture:true});
  addEventListener('resize',()=>hide(true),{passive:true});
 })();
 </script>
