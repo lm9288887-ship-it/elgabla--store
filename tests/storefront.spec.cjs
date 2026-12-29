@@ -318,6 +318,40 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
     await expect(page.locator('#mainNav')).not.toHaveClass(/is-open/);
   }
 
+
+  // ALLAQA-inspired Lookbook editions switch the actual preview and content without reload.
+  await expect(page.locator('#lookbook')).toBeVisible();
+  await expect(page.locator('.lookbook-product-tab')).toHaveCount(4);
+  await page.locator('[data-edition="cool"]').click();
+  await expect(page.locator('.lookbook-product-tab')).toHaveCount(2);
+  await page.locator('[data-look-product="102"]').click();
+  await expect(page.locator('#lookbookImage')).toHaveAttribute('src', /royal-blue-front/);
+  await page.locator('#lookbookBack').click();
+  await expect(page.locator('#lookbookBack')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#lookbookImage')).toHaveAttribute('src', /royal-blue-back/);
+  await page.locator('[data-look-size="L"]').click();
+  await expect(page.locator('[data-look-size="L"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#lookbookAvailability')).toContainText('قيد التأكيد');
+  await page.locator('[data-edition="earth"]').click();
+  await expect(page.locator('.lookbook-product-tab')).toHaveCount(2);
+  await expect(page.locator('#lookbookName')).toContainText('Mauve');
+  await page.locator('[data-edition="core"]').click();
+  await expect(page.locator('.lookbook-product-tab')).toHaveCount(4);
+
+  // The Bundle Drawer combines multiple colour/size selections into the existing cart.
+  await page.locator('#bundleOpen').click();
+  await expect(page.locator('#bundleDrawer')).toHaveClass(/open/);
+  await page.locator('#bundleGrid [data-bundle-id="101"] .bundle-choice').check();
+  await page.locator('#bundleGrid [data-bundle-id="104"] .bundle-choice').check();
+  await page.locator('#bundleGrid [data-bundle-id="101"] .bundle-size').selectOption('L');
+  await expect(page.locator('#bundleCount')).toHaveText('2');
+  await expect(page.locator('#bundleTotal')).toContainText('بعد اعتماد الأسعار');
+  await page.locator('#bundleAdd').click();
+  await expect(page.locator('#drawer')).toHaveClass(/open/);
+  await expect(page.locator('#cartItems .cart-line')).toHaveCount(2);
+  await expect(page.locator('#cartItems')).toContainText('Forest Green');
+  await page.locator('#closeCart').click();
+
   // Load all local hoodie faces, including lazy-loaded back views, and verify the GH Pages base path.
   await page.locator('.rack-product-image').evaluateAll(images => images.forEach(image => { image.loading = 'eager'; }));
   await page.waitForFunction(() => [...document.querySelectorAll('.rack-product-image')].every(image => image.complete), null, { timeout: 20000 });

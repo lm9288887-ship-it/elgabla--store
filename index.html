@@ -1697,6 +1697,7 @@ html[data-theme="dark"] .collection-season,html[data-theme="dark"] .collection-s
 @media(prefers-reduced-motion:reduce){.product-image::after{animation:none}.search-overlay,.search-dialog{transition:none}}
 </style>
 
+ <link rel="stylesheet" href="./assets/storefront-allaqa.css">
 </head>
 <body>
 <div class="announcement">الجبلاوي — اختيارات كاجوال لحضور مختلف</div>
@@ -1793,7 +1794,56 @@ html[data-theme="dark"] .collection-season,html[data-theme="dark"] .collection-s
   <a href="#shop">كل المنتجات ↗</a>
  </div>
  <div class="collection-season" id="collectionSeason"><span>WINTER / 2027</span><strong>شتاء 2027 · 4 قطع</strong></div>
-</section><section class="hero legacy-hero"><div class="hero-copy"><div class="kicker">ELGABLAWY / EVERYDAY ESSENTIALS</div><h1>ستايل بسيط.<br><span class="accent-word">حضور مختلف.</span></h1><p>قطع كاجوال تختارها على مزاجك، وتلبسها بطريقتك. اكتشف اختيارات الجبلاوي وخلي التفاصيل تتكلم.</p><a class="cta" href="#shop">اكتشف التشكيلة <span>←</span></a></div><div class="hero-art" role="img" aria-label="إطلالة كاجوال من تشكيلة الجبلاوي"><div class="hero-stamp">THE EVERYDAY EDIT · ELGABLAWY</div></div></section>
+</section>
+<section class="lookbook" id="lookbook" aria-labelledby="lookbookTitle">
+ <div class="lookbook__head">
+  <div>
+   <span class="lookbook__eyebrow">THE COLOUR STUDY / ELGABLAWY</span>
+   <h2 id="lookbookTitle">اختار اللون، <em>وكمّل الطلّة.</em></h2>
+   <p>شوف كل درجة من الأمام والخلف، اختار مقاسك، واجمع أكتر من لون في مجموعة واحدة.</p>
+  </div>
+  <button class="lookbook__bundle-cta" id="bundleOpen" type="button">جرّب الطلّة <span>＋</span></button>
+ </div>
+ <div class="lookbook__editions" role="tablist" aria-label="إصدارات المجموعة">
+  <button class="lookbook__edition is-active" type="button" role="tab" id="editionCore" data-edition="core" aria-selected="true"><small>01</small><span>THE CORE</span><b>التشكيلة كاملة</b></button>
+  <button class="lookbook__edition" type="button" role="tab" id="editionCool" data-edition="cool" aria-selected="false"><small>02</small><span>COOL TONES</span><b>درجات هادئة</b></button>
+  <button class="lookbook__edition" type="button" role="tab" id="editionEarth" data-edition="earth" aria-selected="false"><small>03</small><span>EARTH TONES</span><b>درجات ترابية</b></button>
+ </div>
+ <div class="lookbook__layout">
+  <div class="lookbook__catalog">
+   <div class="lookbook__catalog-head"><span>اختار قطعتك</span><small id="lookbookCount">04 COLORS</small></div>
+   <div class="lookbook__product-tabs" id="lookbookProducts" role="group" aria-label="ألوان الهودي"></div>
+  </div>
+  <div class="lookbook__visual-column">
+   <div class="lookbook__stage" id="lookbookStage" data-tone="grey">
+    <span class="lookbook__stage-index" id="lookbookIndex">01 / 04</span>
+    <img id="lookbookImage" src="./assets/hoodies/heather-grey-front.webp" alt="هودي رمادي — الواجهة الأمامية" width="420" height="480" loading="lazy" decoding="async">
+    <span class="lookbook__stage-caption">ELGABLAWY / OVERSIZED SERIES</span>
+   </div>
+   <div class="lookbook__side-toggle" role="group" aria-label="زاوية عرض المنتج">
+    <button id="lookbookFront" type="button" aria-pressed="true" class="is-active">FRONT <span>الأمام</span></button>
+    <button id="lookbookBack" type="button" aria-pressed="false">BACK <span>الخلف</span></button>
+   </div>
+  </div>
+  <div class="lookbook__details" aria-live="polite">
+   <span class="lookbook__details-kicker" id="lookbookCode">PRODUCT / 101</span>
+   <h3 id="lookbookName">Heather Grey Oversized Hoodie</h3>
+   <p id="lookbookDescription">هودي أوفر سايز باللون الرمادي الفاتح — السعر والتوفر قيد التأكيد.</p>
+   <div class="lookbook__availability"><span>حالة التوفر</span><b id="lookbookAvailability">قيد التأكيد</b></div>
+   <div class="lookbook__size-label"><span>اختار المقاس</span><small>اختيار المقاس لا يؤكد المخزون</small></div>
+   <div class="lookbook__sizes" role="group" aria-label="مقاسات القطعة">
+    <button type="button" data-look-size="S" aria-pressed="false">S</button>
+    <button type="button" data-look-size="M" aria-pressed="true" class="is-active">M</button>
+    <button type="button" data-look-size="L" aria-pressed="false">L</button>
+    <button type="button" data-look-size="XL" aria-pressed="false">XL</button>
+   </div>
+   <button class="lookbook__add" id="lookbookAdd" type="button">أضف القطعة للسلة <span>↗</span></button>
+   <button class="lookbook__bundle-link" id="bundleOpenSecondary" type="button">كوّن مجموعة من أكتر من لون</button>
+  </div>
+ </div>
+</section>
+
+<section class="hero legacy-hero"><div class="hero-copy"><div class="kicker">ELGABLAWY / EVERYDAY ESSENTIALS</div><h1>ستايل بسيط.<br><span class="accent-word">حضور مختلف.</span></h1><p>قطع كاجوال تختارها على مزاجك، وتلبسها بطريقتك. اكتشف اختيارات الجبلاوي وخلي التفاصيل تتكلم.</p><a class="cta" href="#shop">اكتشف التشكيلة <span>←</span></a></div><div class="hero-art" role="img" aria-label="إطلالة كاجوال من تشكيلة الجبلاوي"><div class="hero-stamp">THE EVERYDAY EDIT · ELGABLAWY</div></div></section>
 <section class="intro" id="collection-intro"><div class="kicker">THE COLLECTION</div><h2>اختار <span class="accent-word">ستايلك</span></h2><p>تصفح الأقسام واكتشف القطع اللي تناسب ذوقك.</p></section>
 <div class="categories legacy-categories"><a class="category" href="#shop" data-category="رجالي"><span>رجالي<small>MEN'S EDITION</small></span></a><a class="category" href="#shop" data-category="حريمي"><span>حريمي<small>WOMEN'S EDITION</small></span></a><a class="category" href="#shop" data-category="إكسسوارات"><span>إكسسوارات<small>THE FINISHING TOUCH</small></span></a></div>
 
@@ -1840,6 +1890,24 @@ html[data-theme="dark"] .collection-season,html[data-theme="dark"] .collection-s
  </div>
 </section>
 
+
+
+<div class="bundle-drawer" id="bundleDrawer" aria-hidden="true">
+ <section class="bundle-panel" role="dialog" aria-modal="true" aria-label="جرّب الطلّة">
+  <div class="bundle-panel__head">
+   <div><span class="bundle-panel__eyebrow">BUILD YOUR LOOK / 01</span><h2>جرّب الطلّة</h2></div>
+   <button type="button" class="bundle-close" id="bundleClose" aria-label="إغلاق مجموعة الطلّة">✕</button>
+  </div>
+  <p class="bundle-panel__intro">اختار الألوان اللي عايز تجمعها، وحدد مقاس كل قطعة. تقدر تضيف المجموعة كلها للسلة مرة واحدة.</p>
+  <div class="bundle-grid" id="bundleGrid"></div>
+  <div class="bundle-summary">
+   <span><b id="bundleCount">0</b> قطع مختارة</span>
+   <strong id="bundleTotal">اختار قطعة أو أكتر</strong>
+  </div>
+  <p class="bundle-panel__note">الأسعار والمخزون قيد التأكيد؛ الإجمالي النهائي لا يظهر قبل اعتماد بيانات البيع.</p>
+  <button type="button" class="bundle-add" id="bundleAdd" disabled>أضف المجموعة للسلة <span>↗</span></button>
+ </section>
+</div>
 
 <div class="search-overlay" id="searchOverlay" aria-hidden="true"><section class="search-dialog" role="dialog" aria-modal="true" aria-label="البحث في المنتجات"><div class="search-dialog__head"><span>SEARCH THE COLLECTION</span><button type="button" id="searchClose" aria-label="إغلاق البحث">✕</button></div><label class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="ابحث بالاسم أو اللون أو الكود…" autocomplete="off"><kbd>ESC</kbd></label><p class="search-dialog__hint">اكتب اسم اللون أو كود القطعة لعرض النتائج فورًا.</p><div class="search-results" id="searchResults" aria-live="polite"></div></section></div>
 <div class="quick-view" id="quickView" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج"><div class="quick-card"><button class="quick-close" id="quickClose" aria-label="إغلاق">✕</button><div class="quick-image-wrap"><img id="quickImage" src="" alt=""><div class="quick-image-fallback" id="quickImageFallback">معاينة المنتج</div><div class="quick-view-switch" role="group" aria-label="زاوية عرض الهودي"><button type="button" id="quickFront" class="active" aria-pressed="true">Front</button><button type="button" id="quickBack" aria-pressed="false">Back</button></div></div><div class="quick-copy"><div class="kicker" style="color:#98734f">ELGABLAWY SELECTION</div><h2 id="quickName"></h2><p id="quickDesc"></p><div class="product-meta"><span><b>القسم</b><em id="quickCategory">—</em></span><span><b>التوفر</b><em>غير مؤكدة</em></span><span><b>الخامة والمقاسات</b><em>البيانات غير متاحة</em></span></div><strong id="quickPrice"></strong><label class="quick-size-label" for="quickSize">اختار المقاس</label><select id="quickSize" class="quick-size"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select><button class="add" id="quickAdd">أضف للسلة</button></div></div></div><div class="drawer" id="drawer"><section class="panel" role="dialog" aria-modal="true" aria-label="سلة المشتريات"><div class="panel-head"><h2>سلة المشتريات</h2><button class="close" id="closeCart" aria-label="إغلاق">✕</button></div><div id="cartItems"></div><div class="total"><span>الإجمالي</span><span id="total">0 ج.م</span></div><div class="checkout-fields"><label>الاسم<input id="customerName" autocomplete="name" placeholder="اسمك بالكامل"></label><label>رقم الموبايل<input id="customerPhone" type="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label><label>العنوان<input id="customerAddress" autocomplete="street-address" placeholder="المحافظة والمنطقة والعنوان"></label></div><div class="cart-cost-note"><p>الإجمالي المعروض للمنتجات فقط، ولا يشمل الشحن.</p><p>تكلفة الشحن وموعد الوصول غير محددين حاليًا.</p><p>الطلب متوقف لحين اعتماد الأسعار والتوفر ورقم واتساب المتجر.</p></div><button class="checkout" id="placeOrder" aria-describedby="checkoutStatus">الطلب غير متاح حاليًا</button><p class="note" id="checkoutStatus" role="status">بيانات البيع والشحن لم تُعتمد بعد.</p><button class="filter" id="copyOrder" style="width:100%;margin-top:9px">نسخ ملخص الطلب</button><button class="filter" id="clearCart" style="width:100%;margin-top:9px">إفراغ السلة</button></section></div><div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMessage"></span><button type="button" id="toastCart">عرض السلة</button></div>
@@ -2233,6 +2301,7 @@ update();requestAnimationFrame(()=>{const first=cards[0];if(first)track.scrollLe
  addEventListener('resize',()=>hide(true),{passive:true});
 })();
 </script>
+<script src="./assets/storefront-experience.js"></script>
 </body></html>
 
 

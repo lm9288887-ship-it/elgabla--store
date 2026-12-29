@@ -51,7 +51,7 @@ check(/themeKey='elgablawy-theme-v4'/.test(html), 'The storefront must start wit
 check(/mix-blend-mode:normal!important/.test(html) && !/\.rack-product-image[^}]*filter:\s*invert/i.test(html), 'Hoodie images must not inherit inverse color filters.');
 check(/touch-action:pan-y pinch-zoom!important/.test(html), 'The horizontal rack must preserve native vertical touch and pinch gestures.');
 check(html.includes('if(hasMoved)suppressClickUntil=Date.now()+500'), 'A drag past the movement threshold must suppress the synthetic click that follows pointer release.');
-check(html.includes('document.getElementById("search").addEventListener("input",render)'), 'The product search input must be connected to the catalogue renderer.');
+check(/searchInput\\.addEventListener\\(["']input["'],\\s*\\(\\)\\s*=>\\s*\\{\\s*render\\(\\)/.test(html) || html.includes('document.getElementById("search").addEventListener("input",render)'), 'The product search input must be connected to the catalogue renderer.');
 check(!/<link[^>]+href=["']https?:[^"']+\.css/i.test(html), 'No missing or remote external stylesheet dependency may be introduced.');
 check(html.includes('data-open-product') && html.includes('OVERSIZED SERIES'), 'Rack product metadata must stay compact and use the current product records.');
 check(/class="favorite film-save /.test(html) && /function toggleFavorite\(id,button\)/.test(html), 'Product favorites must use the film-peel save control and preserve the existing favorite state.');
@@ -110,6 +110,25 @@ for (const id of shareIds) {
     check(shareHtml.includes('property="og:title"') && shareHtml.includes('property="og:image"') && shareHtml.includes('name="twitter:card"'), 'Product share metadata is incomplete for ' + id + '.');
     check(shareHtml.includes('?product=' + id), 'Product share page must deep-link to product ' + id + '.');
   }
+}
+
+const experienceScriptPath = path.join(root, 'assets', 'storefront-experience.js');
+const experienceCssPath = path.join(root, 'assets', 'storefront-allaqa.css');
+check(html.includes('href="./assets/storefront-allaqa.css"') && fs.existsSync(experienceCssPath), 'The separated ALLAQA-inspired visual layer must be linked locally.');
+check(html.includes('src="./assets/storefront-experience.js"') && fs.existsSync(experienceScriptPath), 'The separated lookbook and bundle interaction layer must be linked locally.');
+check(/id="lookbook"/.test(html) && /data-edition="cool"/.test(html) && /data-edition="earth"/.test(html), 'Lookbook edition tabs and the colour preview section must exist.');
+check(/id="lookbookFront"/.test(html) && /id="lookbookBack"/.test(html) && /id="lookbookAvailability"/.test(html), 'The Lookbook must expose front/back, size and availability details.');
+check(/id="bundleDrawer"/.test(html) && /id="bundleGrid"/.test(html) && /id="bundleAdd"/.test(html), 'The multi-product bundle drawer must be present.');
+if (fs.existsSync(experienceScriptPath)) {
+  try { new Function(fs.readFileSync(experienceScriptPath, 'utf8')); }
+  catch (error) { failures.push('JavaScript syntax error in storefront-experience.js: ' + error.message); }
+}
+if (fs.existsSync(experienceCssPath)) {
+  const css = fs.readFileSync(experienceCssPath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  let depth = 0, minDepth = 0;
+  for (const char of css) { if (char === '{') depth++; if (char === '}') { depth--; minDepth = Math.min(minDepth, depth); } }
+  check(depth === 0 && minDepth === 0, 'Unbalanced CSS braces in storefront-allaqa.css.');
+  check(css.includes('prefers-reduced-motion:reduce'), 'The separated motion layer must respect reduced-motion settings.');
 }
 
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)];
