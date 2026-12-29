@@ -33,6 +33,22 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await expect(page).toHaveTitle(/الجبلاوي/);
   await expect(page.locator('#categories')).toBeVisible();
   await expect(page.locator('.rack-card')).toHaveCount(4);
+
+  // One shared tooltip morphs between product progress and compact control labels.
+  const morphTip = page.locator('#morphTooltip');
+  await page.locator('.rack-card').first().focus();
+  await expect(morphTip).toHaveAttribute('aria-hidden', 'false');
+  await expect(morphTip.locator('.morph-tooltip__title')).toContainText('Heather Grey Oversized Hoodie');
+  await expect(morphTip).toHaveAttribute('data-variant', 'progress');
+  await page.locator('#viewBack').focus();
+  await expect(morphTip.locator('.morph-tooltip__title')).toContainText('الواجهة الخلفية');
+  await expect(morphTip).toHaveAttribute('data-variant', 'label');
+  const morphTransition = await morphTip.evaluate(el => getComputedStyle(el).transitionProperty);
+  expect(morphTransition).toContain('width');
+  await page.locator('#rackTrack').focus();
+  await expect(morphTip).toHaveAttribute('aria-hidden', 'true');
+
+
   await expect(page.locator('#categories .filter')).toHaveCount(5);
 
   // Every literal in-page link must point to a real element.

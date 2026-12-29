@@ -904,6 +904,64 @@ html[data-theme="dark"] .rack-preview-copy strong{color:#f2f5eb}
 @media(prefers-reduced-motion:reduce){.rack-track{scroll-behavior:auto!important}.rack-preview-bar .rack-view-button{transition:none!important}}
 </style>
 
+
+<style id="morphing-tooltip-styles">
+.morph-tooltip{
+ position:fixed;z-index:1200;left:-9999px;top:-9999px;display:flex;align-items:center;gap:10px;
+ width:max-content;min-width:48px;max-width:min(310px,calc(100vw - 24px));min-height:46px;
+ padding:9px 13px;border:1px solid rgba(196,218,202,.2);border-radius:15px;
+ background:linear-gradient(145deg,rgba(18,25,21,.98),rgba(7,12,9,.97));color:#f1f5ef;
+ box-shadow:0 15px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08);
+ font:500 11px/1.55 'Cairo','Tajawal',sans-serif;direction:rtl;letter-spacing:0;
+ opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,8px) scale(.94);
+ transform-origin:50% 100%;will-change:width,height,transform;
+ transition:width .34s cubic-bezier(.2,.75,.25,1),height .34s cubic-bezier(.2,.75,.25,1),
+  border-radius .34s cubic-bezier(.2,.75,.25,1),opacity .2s ease,transform .32s cubic-bezier(.2,.75,.25,1);
+}
+.morph-tooltip::after{
+ content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;
+ background:#0a100c;border-right:1px solid rgba(196,218,202,.2);border-bottom:1px solid rgba(196,218,202,.2);
+ transform:translateX(-50%) rotate(45deg);
+}
+.morph-tooltip.is-below{transform:translate(-50%,-8px) scale(.94);transform-origin:50% 0}
+.morph-tooltip.is-below::after{top:-5px;bottom:auto;transform:translateX(-50%) rotate(225deg)}
+.morph-tooltip.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.morph-tooltip__icon{
+ flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;border-radius:9px;
+ background:rgba(211,230,215,.09);color:#e8f0e7;font:600 14px/1 Arial,sans-serif;
+ transition:width .3s ease,height .3s ease,background .3s ease,transform .3s ease;
+}
+.morph-tooltip__divider{width:1px;height:19px;flex:0 0 1px;background:rgba(227,238,229,.2)}
+.morph-tooltip__body{display:grid;gap:1px;min-width:0;max-width:235px;transition:opacity .16s ease,transform .2s ease}
+.morph-tooltip__title{font-size:11px;font-weight:700;color:#f4f7f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.morph-tooltip__meta{display:block;max-width:235px;color:#aebbb0;font-size:10px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.morph-tooltip__meta:empty{display:none}
+.morph-tooltip__progress{display:none;position:absolute;inset-inline:13px;bottom:5px;height:2px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.morph-tooltip__progress i{display:block;height:100%;width:var(--tip-progress,25%);background:#b7d7bf;border-radius:inherit;transition:width .35s ease}
+.morph-tooltip[data-variant="label"]{min-height:40px;padding:8px 12px;border-radius:999px}
+.morph-tooltip[data-variant="label"] .morph-tooltip__meta,
+.morph-tooltip[data-variant="icon"] .morph-tooltip__meta{display:none}
+.morph-tooltip[data-variant="multiline"]{min-height:58px;padding-block:10px}
+.morph-tooltip[data-variant="multiline"] .morph-tooltip__meta,
+.morph-tooltip[data-variant="list"] .morph-tooltip__meta,
+.morph-tooltip[data-variant="size"] .morph-tooltip__meta,
+.morph-tooltip[data-variant="status"] .morph-tooltip__meta{white-space:pre-line}
+.morph-tooltip[data-variant="list"]{border-radius:13px;align-items:flex-start}
+.morph-tooltip[data-variant="list"] .morph-tooltip__icon{margin-top:2px}
+.morph-tooltip[data-variant="icon"] .morph-tooltip__icon{width:34px;height:34px;flex-basis:34px;border-radius:12px;font-size:17px}
+.morph-tooltip[data-variant="size"]{border-radius:12px}
+.morph-tooltip[data-variant="size"] .morph-tooltip__icon{background:rgba(183,215,191,.16);color:#c8e7ce}
+.morph-tooltip[data-variant="progress"]{padding-bottom:13px}
+.morph-tooltip[data-variant="progress"] .morph-tooltip__progress{display:block}
+.morph-tooltip[data-variant="status"] .morph-tooltip__icon{background:rgba(183,215,191,.14);color:#c8e7ce}
+.morph-tooltip[data-variant="action"]{border-radius:14px}
+.morph-tooltip[data-variant="action"] .morph-tooltip__icon{background:#dce9dc;color:#0d1710}
+.morph-tooltip.is-changing .morph-tooltip__body{opacity:.45;transform:translateY(2px)}
+@media(prefers-reduced-motion:reduce){
+ .morph-tooltip,.morph-tooltip *{transition:none!important;animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="announcement">الجبلاوي — اختيارات كاجوال لحضور مختلف</div>
@@ -987,6 +1045,12 @@ html[data-theme="dark"] .rack-preview-copy strong{color:#f2f5eb}
 
 
 <div class="quick-view" id="quickView" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج"><div class="quick-card"><button class="quick-close" id="quickClose" aria-label="إغلاق">✕</button><div class="quick-image-wrap"><img id="quickImage" src="" alt=""><div class="quick-image-fallback" id="quickImageFallback">معاينة المنتج</div><div class="quick-view-switch" role="group" aria-label="زاوية عرض الهودي"><button type="button" id="quickFront" class="active" aria-pressed="true">Front</button><button type="button" id="quickBack" aria-pressed="false">Back</button></div></div><div class="quick-copy"><div class="kicker" style="color:#98734f">ELGABLAWY SELECTION</div><h2 id="quickName"></h2><p id="quickDesc"></p><div class="product-meta"><span><b>القسم</b><em id="quickCategory">—</em></span><span><b>التوفر</b><em>غير مؤكدة</em></span><span><b>الخامة والمقاسات</b><em>البيانات غير متاحة</em></span></div><strong id="quickPrice"></strong><label class="quick-size-label" for="quickSize">اختار المقاس</label><select id="quickSize" class="quick-size"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select><button class="add" id="quickAdd">أضف للسلة</button></div></div></div><div class="drawer" id="drawer"><section class="panel" role="dialog" aria-modal="true" aria-label="سلة المشتريات"><div class="panel-head"><h2>سلة المشتريات</h2><button class="close" id="closeCart" aria-label="إغلاق">✕</button></div><div id="cartItems"></div><div class="total"><span>الإجمالي</span><span id="total">0 ج.م</span></div><div class="checkout-fields"><label>الاسم<input id="customerName" autocomplete="name" placeholder="اسمك بالكامل"></label><label>رقم الموبايل<input id="customerPhone" type="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label><label>العنوان<input id="customerAddress" autocomplete="street-address" placeholder="المحافظة والمنطقة والعنوان"></label></div><div class="cart-cost-note"><p>الإجمالي المعروض للمنتجات فقط، ولا يشمل الشحن.</p><p>تكلفة الشحن وموعد الوصول غير محددين حاليًا.</p><p>الطلب متوقف لحين اعتماد الأسعار والتوفر ورقم واتساب المتجر.</p></div><button class="checkout" id="placeOrder" aria-describedby="checkoutStatus">الطلب غير متاح حاليًا</button><p class="note" id="checkoutStatus" role="status">بيانات البيع والشحن لم تُعتمد بعد.</p><button class="filter" id="copyOrder" style="width:100%;margin-top:9px">نسخ ملخص الطلب</button><button class="filter" id="clearCart" style="width:100%;margin-top:9px">إفراغ السلة</button></section></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="morph-tooltip" id="morphTooltip" role="tooltip" aria-hidden="true" data-variant="label">
+ <span class="morph-tooltip__icon" aria-hidden="true"></span>
+ <span class="morph-tooltip__divider" aria-hidden="true"></span>
+ <span class="morph-tooltip__body"><b class="morph-tooltip__title"></b><span class="morph-tooltip__meta"></span></span>
+ <span class="morph-tooltip__progress" aria-hidden="true"><i></i></span>
+</div>
 <script>
 const products=[
 {id:101,name:"Heather Grey Oversized Hoodie",cat:"رجالي",price:null,desc:"هودي أوفر سايز باللون الرمادي الفاتح — السعر والتوفر قيد التأكيد.",image:"./assets/hoodies/heather-grey-front.webp",backImage:"./assets/hoodies/heather-grey-back.webp"},
@@ -1238,7 +1302,123 @@ track.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.p
 track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();track.scrollBy({left:(e.key==='ArrowRight'?-1:1)*track.clientWidth*.55,behavior:reduced?'auto':'smooth'})}});
 update();requestAnimationFrame(()=>{const first=cards[0];if(first)track.scrollLeft=Math.max(0,first.offsetLeft+first.offsetWidth/2-track.clientWidth/2);update()});
 })();
-</script></body></html>
+</script>
+<script>
+/* Morphing tooltip layer — one shared bubble adapts to the hovered/focused control. */
+(()=>{
+ const tip=document.getElementById('morphTooltip');
+ if(!tip)return;
+ const icon=tip.querySelector('.morph-tooltip__icon');
+ const title=tip.querySelector('.morph-tooltip__title');
+ const meta=tip.querySelector('.morph-tooltip__meta');
+ let active=null,hideTimer=0,changeTimer=0,visible=false;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const put=(el,label,detail,glyph,variant='detail')=>{
+  el.dataset.tip=label;el.dataset.tipMeta=detail||'';el.dataset.tipIcon=glyph||'•';el.dataset.tipVariant=variant;
+ };
+ const decorate=node=>{
+  const root=node&&node.nodeType===1?node:document;
+  const all=[...(root.matches&&root.matches('[data-tip]')?[root]:[]),...root.querySelectorAll('[data-tip],#themeToggle,#menuToggle,.header .search,#openCart,.header .links a,#viewFront,#viewBack,.rack-card,.rack-size [data-size],.rack-add,.filter,.sort,.product .favorite,.product .details-btn,.product .add,.quick-close,.quick-view-switch button,#quickAdd,#closeCart,#copyOrder,#clearCart,a[data-guide-cat]')];
+  all.forEach(el=>{
+   if(el.hasAttribute('data-tip'))return;
+   if(el.id==='themeToggle')put(el,'تبديل المظهر','غيّر بين الوضع الفاتح والداكن','◐','detail');
+   else if(el.id==='menuToggle')put(el,'قائمة المتجر','روابط الأقسام والتنقل','≡','icon');
+   else if(el.matches('.header .search'))put(el,'ابحث عن القطعة','اكتب اسم الهودي أو لونه','⌕','multiline');
+   else if(el.id==='openCart')put(el,'سلة المشتريات','راجع القطع اللي اخترتها','▣','status');
+   else if(el.matches('.header .links a'))put(el,el.textContent.trim(),'انتقل للقسم المختار','↗','label');
+   else if(el.id==='viewFront')put(el,'الواجهة الأمامية','معاينة الهودي من الأمام','↻','label');
+   else if(el.id==='viewBack')put(el,'الواجهة الخلفية','معاينة تفاصيل الظهر','↻','label');
+   else if(el.matches('.rack-card'))put(el,el.querySelector('.rack-info b')?.textContent.trim()||'قطعة من المجموعة','اضغط لمعاينة القطعة أو اسحب لاستكشاف المجموعة','◇','multiline');
+   else if(el.matches('.rack-size [data-size]'))put(el,'مقاس '+el.dataset.size,'اختار المقاس قبل الإضافة','S','size');
+   else if(el.matches('.rack-add'))put(el,'أضف للسلة',el.closest('.rack-card')?.querySelector('.rack-info b')?.textContent.trim()||'اختار المقاس المناسب','＋','action');
+   else if(el.matches('.filter'))put(el,'تصفية التشكيلة','عرض: '+el.textContent.trim(),'☷','list');
+   else if(el.matches('.sort'))put(el,'ترتيب المنتجات','اختار طريقة العرض','⇅','detail');
+   else if(el.matches('.product .favorite'))put(el,'احفظ القطعة','أضفها لقائمة المفضلة','♡','action');
+   else if(el.matches('.product .details-btn'))put(el,'تفاصيل القطعة','اعرف معلومات الهودي قبل الاختيار','↗','detail');
+   else if(el.matches('.product .add,#quickAdd'))put(el,'أضف للسلة','اختار المقاس المناسب أولاً','＋','action');
+   else if(el.matches('.quick-close,.close'))put(el,'إغلاق النافذة','ارجع للتصفح','×','icon');
+   else if(el.matches('.quick-view-switch button'))put(el,el.textContent.trim(),'تغيير زاوية عرض الهودي','↻','label');
+   else if(el.id==='closeCart')put(el,'إغلاق السلة','ارجع لمتابعة التصفح','×','icon');
+   else if(el.id==='copyOrder')put(el,'نسخ ملخص الطلب','انسخ تفاصيل القطع المختارة','⧉','detail');
+   else if(el.id==='clearCart')put(el,'إفراغ السلة','حذف كل القطع من السلة','⌫','detail');
+   else if(el.matches('a[data-guide-cat]'))put(el,el.textContent.trim(),'استعرض منتجات القسم','↗','label');
+  });
+ };
+ decorate(document.body);
+ const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)decorate(node)})));
+ observer.observe(document.body,{childList:true,subtree:true});
+ const describe=el=>{
+  let label=el.dataset.tip||'تفاصيل',detail=el.dataset.tipMeta||'',glyph=el.dataset.tipIcon||'•',variant=el.dataset.tipVariant||'detail';
+  if(el.id==='themeToggle'){
+   const dark=document.documentElement.dataset.theme==='dark';detail=dark?'الوضع الداكن مفعّل':'الوضع الفاتح مفعّل';glyph=dark?'☀':'☾';
+  }else if(el.id==='openCart'){
+   detail='في السلة '+(document.getElementById('count')?.textContent.trim()||'0')+' قطعة';
+  }else if(el.matches('.rack-size [data-size]')){
+   label='مقاس '+el.dataset.size;detail='S  ·  M  ·  L  ·  XL';
+  }else if(el.matches('.rack-card')){
+   label=el.querySelector('.rack-info b')?.textContent.trim()||label;
+   const index=[...el.parentElement.querySelectorAll('.rack-card')].indexOf(el)+1;
+   detail='القطعة '+String(index).padStart(2,'0')+' من 04  ·  اضغط للمعاينة';
+   variant='progress';tip.style.setProperty('--tip-progress',(index/4*100)+'%');
+  }else if(el.matches('.product .favorite')){
+   const saved=el.getAttribute('aria-pressed')==='true'||el.classList.contains('active');
+   label=saved?'إزالة من المفضلة':'حفظ في المفضلة';detail=saved?'القطعة موجودة في قائمتك':'احتفظ بالقطعة للرجوع لها';glyph=saved?'♥':'♡';variant='status';
+  }else if(el.matches('.product .add,.product .details-btn')){
+   detail=el.closest('.product')?.querySelector('h3')?.textContent.trim()||detail;
+  }else if(el.matches('.filter'))detail='عرض: '+el.textContent.trim();
+  else if(el.matches('.sort'))detail=el.selectedOptions?.[0]?.textContent.trim()||detail;
+  return {label,detail,glyph,variant};
+ };
+ const clearOwner=()=>{
+  if(active&&active.getAttribute('aria-describedby')==='morphTooltip')active.removeAttribute('aria-describedby');
+  active=null;
+ };
+ const hide=immediate=>{
+  clearTimeout(hideTimer);
+  if(!visible){tip.setAttribute('aria-hidden','true');return}
+  const finish=()=>{
+   tip.classList.remove('is-visible','is-below','is-changing');tip.setAttribute('aria-hidden','true');
+   tip.style.visibility='hidden';tip.style.left='-9999px';tip.style.top='-9999px';
+   visible=false;clearOwner();
+  };
+  if(immediate||reduced)finish();else hideTimer=setTimeout(finish,100);
+ };
+ const show=el=>{
+  clearTimeout(hideTimer);if(!el||!el.isConnected)return;
+  const wasVisible=visible,previous=wasVisible?tip.getBoundingClientRect():null,d=describe(el);
+  if(active&&active!==el&&active.getAttribute('aria-describedby')==='morphTooltip')active.removeAttribute('aria-describedby');
+  active=el;active.setAttribute('aria-describedby','morphTooltip');
+  tip.dataset.variant=d.variant;icon.textContent=d.glyph;title.textContent=d.label;meta.textContent=d.detail;
+  tip.classList.add('is-changing');clearTimeout(changeTimer);changeTimer=setTimeout(()=>tip.classList.remove('is-changing'),110);
+  tip.style.visibility='hidden';tip.style.left='-9999px';tip.style.top='-9999px';tip.style.width='max-content';tip.style.height='auto';
+  const natural=tip.getBoundingClientRect(),width=Math.min(natural.width,Math.max(150,innerWidth-24)),height=natural.height;
+  if(wasVisible&&previous){tip.style.width=Math.max(90,previous.width)+'px';tip.style.height=Math.max(38,previous.height)+'px'}
+  else{tip.style.width=width+'px';tip.style.height=height+'px'}
+  tip.style.visibility='visible';tip.setAttribute('aria-hidden','false');
+  const rect=el.getBoundingClientRect(),safeX=Math.max(width/2+12,Math.min(innerWidth-width/2-12,rect.left+rect.width/2));
+  let top=rect.top-height-13,below=top<10;if(below)top=rect.bottom+13;
+  top=Math.max(8,Math.min(innerHeight-height-8,top));
+  tip.style.left=safeX+'px';tip.style.top=top+'px';tip.classList.toggle('is-below',below);
+  if(!wasVisible){tip.classList.add('is-visible');visible=true}
+  requestAnimationFrame(()=>{tip.style.width=width+'px';tip.style.height=height+'px';if(wasVisible)tip.classList.add('is-visible')});
+ };
+ document.addEventListener('pointerover',event=>{
+  if(event.pointerType==='touch')return;
+  const el=event.target.closest?.('[data-tip]');if(el)show(el);
+ });
+ document.addEventListener('pointerout',event=>{
+  const el=event.target.closest?.('[data-tip]');if(!el)return;
+  const next=event.relatedTarget?.closest?.('[data-tip]');if(next===el)return;
+  if(active===el)hide(false);
+ });
+ document.addEventListener('focusin',event=>{const el=event.target.closest?.('[data-tip]');if(el)show(el);else hide(false)});
+ document.addEventListener('focusout',event=>{const el=event.target.closest?.('[data-tip]');if(el&&active===el)hide(false)});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')hide(true)});
+ addEventListener('scroll',()=>hide(true),{passive:true,capture:true});
+ addEventListener('resize',()=>hide(true),{passive:true});
+})();
+</script>
+</body></html>
 
 
 

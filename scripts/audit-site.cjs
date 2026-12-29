@@ -40,6 +40,11 @@ check(!/\.legacy-hero[^}]*#categories[^}]*display\s*:\s*none/i.test(html), '#cat
 check(/<meta name="theme-color" content="#ffffff">/.test(html), 'Light theme-color must stay white.');
 check(/class="rack-preview-bar"[\s\S]*class="rack-view-switch"/.test(html), 'The rack Front/Back switch must live in the preview bar below the rail.');
 check(/touch-action\s*:\s*pan-y pinch-zoom/i.test(html), 'The product rail must preserve vertical touch scrolling and pinch zoom.');
+
+check(/id=["']morphTooltip["'][^>]*role=["']tooltip["']/.test(html), 'The shared accessible morphing tooltip is missing.');
+check(/morphing-tooltip-styles/.test(html) && /transition:width[^;]*height/i.test(html), 'The morphing tooltip must animate its shape between content variants.');
+check(/variant='progress'/.test(html) && /morph-tooltip__progress/.test(html), 'The tooltip progress variant is missing.');
+check(/aria-describedby.*morphTooltip/.test(html), 'Tooltip focus descriptions must be announced accessibly.');
 check(/\.header\s*>\.logo\s*\{[^}]*grid-column:\s*2/s.test(html), 'Desktop header logo must occupy the centered grid column.');
 check(/\.header\s*>\.actions\s*\{[^}]*grid-column:\s*1/s.test(html), 'Header search/cart group must sit opposite the navigation.');
 
