@@ -33,6 +33,15 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await expect(page).toHaveTitle(/الجبلاوي/);
   await expect(page.locator('#categories')).toBeVisible();
   await expect(page.locator('.rack-card')).toHaveCount(4);
+  await expect(page.locator('.quick-strip__item')).toHaveCount(4);
+  await expect(page.locator('.editorial-hero')).toBeVisible();
+  await expect(page.locator('.editorial-hero__actions a')).toHaveCount(2);
+  await page.locator('.quick-strip__item').nth(1).click();
+  await expect(page.locator('#quickView')).toHaveClass(/open/);
+  await expect(page.locator('#quickName')).toContainText('Royal Blue Oversized Hoodie');
+  await page.locator('#quickClose').click();
+  await expect(page.locator('#quickView')).not.toHaveClass(/open/);
+
 
   // One shared tooltip morphs between product progress and compact control labels.
   const morphTip = page.locator('#morphTooltip');
@@ -66,7 +75,7 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
 
   // Header remains balanced and single-row at the requested mobile and desktop widths.
   for (const width of [390, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
+    await page.setViewportSize({ width, height: width===390?844:800 });
     const layout = await page.evaluate(() => {
       const box = selector => { const r = document.querySelector(selector).getBoundingClientRect(); return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,centerX:(r.left+r.right)/2}; };
       const rowCenters = selector => [...document.querySelector(selector).children].filter(el => getComputedStyle(el).display !== 'none').map(el => {
@@ -80,8 +89,8 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
     expect(layout.actionRows.every(y => Math.abs(y-layout.actionRows[0]) <= 1), 'Search/cart must not wrap at '+width+'px').toBe(true);
     if(width===390){
       expect(layout.menu.left).toBeGreaterThan(layout.logo.right);
-      expect(layout.actions.top).toBeGreaterThan(layout.logo.bottom + 2);
-      expect(layout.actions.right-layout.actions.left).toBeGreaterThan(width * 0.72);
+      expect(layout.actions.right).toBeLessThan(layout.logo.left);
+      expect(Math.abs(layout.actions.top + layout.actions.bottom - layout.logo.top - layout.logo.bottom), 'Search/cart and logo must share one header row').toBeLessThanOrEqual(4);
       expect(layout.links.bottom-layout.links.top).toBeLessThanOrEqual(1);
     }else{
       expect(layout.actions.right).toBeLessThan(layout.logo.left);
@@ -183,8 +192,9 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   });
   expect(lightImagePaint.filter).not.toContain('invert(');
   expect(lightImagePaint.blend).toBe('normal');
-  expect(lightImagePaint.channels.length).toBeGreaterThanOrEqual(3);
-  expect(Math.min(...lightImagePaint.channels.slice(0,3))).toBeGreaterThanOrEqual(240);
+  expect(lightImagePaint.background).toBe('rgb(250, 249, 246)');
+  await expect(page.locator('.editorial-hero__image')).toHaveJSProperty('naturalWidth', expect.any(Number));
+
   await expect(themeToggle).toHaveAttribute('aria-pressed', 'false');
   await expect(themeToggle).toHaveAttribute('data-state', 'light');
   await page.waitForTimeout(620);
@@ -230,7 +240,7 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   // The document itself must not overflow horizontally at common phone/tablet/desktop widths.
   const original = page.viewportSize() || { width: 390, height: 844 };
   for (const width of [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
+    await page.setViewportSize({ width, height: width===390?844:width===1280?800:900 });
     await page.waitForTimeout(40);
     const metrics = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
@@ -242,6 +252,13 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
     expect(metrics.body, 'Body horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.bodyViewport);
   }
   await page.setViewportSize(original);
+
+  // The custom GitHub Pages 404 keeps project-base links and section anchors intact.
+  await page.goto('./404.html', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveTitle(/الصفحة مش موجودة/);
+  await page.locator('[data-return-home]').click();
+  await expect(page).toHaveURL(/\\/elgabla--store\\/#home$/);
+  await expect(page.locator('#home')).toBeVisible();
 
   // Attach the actual console/network audit for later inspection in Actions artifacts.
   await testInfo.attach('browser-network-console-diagnostics.json', {
