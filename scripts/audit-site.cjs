@@ -39,7 +39,7 @@ check(missingAnchors.length === 0, 'Broken in-page anchors: ' + missingAnchors.j
 check(/id=["']categories["'][^>]*>/.test(html), 'The category filter target #categories is missing.');
 check(!/\.legacy-hero[^}]*#categories[^}]*display\s*:\s*none/i.test(html), '#categories must not be hidden with the legacy sections.');
 check(/<meta name="theme-color" content="#ffffff">/.test(html), 'Light theme-color must stay white.');
-check(html.includes('opacity:.04;\\n background-image:radial-gradient(circle,rgba(50,54,45,.9)') && html.includes('html[data-theme="dark"] .editorial-hero::before{opacity:.04}'), 'The editorial watermark must stay subtle (4%) in both themes.');
+check(/opacity:\\.04;\\s+background-image:radial-gradient\\(circle,rgba\\(50,54,45,\\.9\\)/.test(html) && html.includes('html[data-theme="dark"] .editorial-hero::before{opacity:.04}'), 'The editorial watermark must stay subtle (4%) in both themes.');
 check(fs.readFileSync(path.join(root, '404.html'), 'utf8').includes('<base href="/elgabla--store/">'), 'The 404 page must preserve the GitHub Pages project base path.');
 check(/id="home"/.test(html) && /class="editorial-hero"/.test(html), 'The editorial hero and home anchor must exist.');
 check(/class="quick-strip"/.test(html) && count(/data-open-product="/g, html) === 4, 'The quick strip must expose all four real hoodie previews.');
