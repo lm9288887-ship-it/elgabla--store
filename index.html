@@ -1562,6 +1562,10 @@ html[data-theme="dark"] .rack-bottom .rack-drop-zone{color:#c3cfb8;border-color:
  html{scroll-behavior:auto!important}
  .quick-strip__item,.editorial-button,.rack-card,.rack-view-button{transition:none!important;animation:none!important}
 }
+
+/* Overlays must sit above the sticky header so close buttons remain reachable. */
+.quick-view,.drawer{z-index:80!important}
+.toast{z-index:90!important}
 </style>
 
 </head>

@@ -50,6 +50,7 @@ check(html.includes('data-open-product') && html.includes('OVERSIZED SERIES'), '
 const notFoundHtml = fs.readFileSync(path.join(root, '404.html'), 'utf8');
 check(/<meta name="theme-color" content="#ffffff">/.test(notFoundHtml), 'The 404 theme-color must match the light default.');
 check(/data-return-home/.test(notFoundHtml) && /#collection-rack/.test(notFoundHtml), 'The 404 page must provide working home and collection links.');
+check(html.includes('.quick-view,.drawer{z-index:80!important}') && html.includes('.header{'), 'Dialog overlays must remain above the sticky storefront header.');
 const workflow = fs.readFileSync(path.join(root, '.github/workflows/pages.yml'), 'utf8');
 check(workflow.includes('needs: quality'), 'GitHub Pages build must depend on successful quality checks.');
 check(workflow.includes('needs: build'), 'GitHub Pages deployment must depend on a successful build.');

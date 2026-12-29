@@ -39,6 +39,13 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await page.locator('.quick-strip__item').nth(1).click();
   await expect(page.locator('#quickView')).toHaveClass(/open/);
   await expect(page.locator('#quickName')).toContainText('Royal Blue Oversized Hoodie');
+  const overlayStack = await page.evaluate(() => ({
+    header: Number(getComputedStyle(document.querySelector('.header')).zIndex),
+    quickView: Number(getComputedStyle(document.querySelector('#quickView')).zIndex),
+    drawer: Number(getComputedStyle(document.querySelector('#drawer')).zIndex)
+  }));
+  expect(overlayStack.quickView).toBeGreaterThan(overlayStack.header);
+  expect(overlayStack.drawer).toBeGreaterThan(overlayStack.header);
   await page.locator('#quickClose').click();
   await expect(page.locator('#quickView')).not.toHaveClass(/open/);
 
