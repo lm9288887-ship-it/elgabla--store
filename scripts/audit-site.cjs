@@ -100,6 +100,18 @@ check(/id="collectionSeason"/.test(html) && /شتاء 2027 · 4 قطع/.test(htm
 check(/id="toastCart"/.test(html) && /function toast\(s\)/.test(html), 'Add-to-cart toast must expose a direct cart action.');
 check(/id="quickFront"/.test(html) && /id="quickBack"/.test(html) && /id="quickSize"/.test(html) && /id="quickAdd"/.test(html), 'Front/back, size, and add controls must remain in product details.');
 
+
+const shareIds = [101, 102, 103, 104];
+for (const id of shareIds) {
+  const sharePath = path.join(root, 'share', String(id), 'index.html');
+  check(fs.existsSync(sharePath), 'Missing product share page for product ' + id + '.');
+  if (fs.existsSync(sharePath)) {
+    const shareHtml = fs.readFileSync(sharePath, 'utf8');
+    check(shareHtml.includes('property="og:title"') && shareHtml.includes('property="og:image"') && shareHtml.includes('name="twitter:card"'), 'Product share metadata is incomplete for ' + id + '.');
+    check(shareHtml.includes('?product=' + id), 'Product share page must deep-link to product ' + id + '.');
+  }
+}
+
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)];
 for (const [i, match] of scripts.entries()) {
   try { new Function(match[1]); }

@@ -109,6 +109,22 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await page.locator('#products .product-image img').evaluateAll(images => images.forEach(img => { img.loading='eager'; }));
   await expect.poll(() => page.locator('#products .product-image.is-loaded').count()).toBe(4);
 
+
+  // Product-specific share pages expose crawler-readable OG/Twitter metadata and deep links.
+  for (const id of [101, 102, 103, 104]) {
+    const response = await page.request.get(new URL('share/' + id + '/', base).href);
+    expect(response.ok(), 'Product share page ' + id).toBeTruthy();
+    const shareHtml = await response.text();
+    expect(shareHtml).toContain('property="og:title"');
+    expect(shareHtml).toContain('property="og:image"');
+    expect(shareHtml).toContain('?product=' + id);
+  }
+  await page.goto('./?product=103', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#quickView')).toHaveClass(/open/);
+  await expect(page.locator('#quickName')).toContainText('Mauve');
+  await page.locator('#quickClose').click();
+  await page.goto('./#categories', { waitUntil: 'domcontentloaded' });
+
   // Every literal in-page link must point to a real element.
   const brokenAnchors = await page.locator('a[href^="#"]').evaluateAll(links =>
     links.map(link => link.getAttribute('href'))

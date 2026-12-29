@@ -60,6 +60,7 @@ jobs:
           mkdir -p site
           cp index.html 404.html favicon.svg site/
           cp -R assets site/
+          cp -R share site/
       - name: Upload site
         uses: actions/upload-pages-artifact@v5.0.1
         with:

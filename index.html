@@ -1927,7 +1927,7 @@ document.getElementById("placeOrder").onclick=()=>{
  window.open("https://wa.me/"+STORE_CONFIG.whatsapp+"?text="+encodeURIComponent(message),"_blank","noopener");
 };
 document.getElementById("copyOrder").onclick=async()=>{let lines=Object.entries(cart).map(([id,q])=>products.find(p=>p.id==id).name+" × "+q);if(!lines.length){toast("السلة فاضية");return}try{await navigator.clipboard.writeText("طلب من الجبلاوي:\n"+lines.join("\n")+"\nالإجمالي: "+document.getElementById("total").textContent);toast("ملخص الطلب اتنسخ")}catch{toast("النسخ غير متاح في المتصفح")}};
-document.getElementById("year").textContent=new Date().getFullYear();render();renderCart();
+document.getElementById("year").textContent=new Date().getFullYear();render();renderCart();const sharedProduct=Number(new URLSearchParams(location.search).get("product"));if(products.some(product=>product.id===sharedProduct))openQuickView(sharedProduct);
 </script>
 <script>
 
