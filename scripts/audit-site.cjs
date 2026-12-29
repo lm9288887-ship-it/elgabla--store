@@ -1,0 +1,69 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const failures = [];
+const check = (condition, message) => { if (!condition) failures.push(message); };
+const count = (pattern, value) => [...value.matchAll(pattern)].length;
+
+check(/^<!doctype html>/i.test(html.trimStart()), 'index.html must start with an HTML5 doctype.');
+check(count(/<html\b/gi, html) === 1 && count(/<\/html>/gi, html) === 1, 'Expected exactly one html root.');
+check(count(/<head\b/gi, html) === 1 && count(/<\/head>/gi, html) === 1, 'Expected exactly one head element.');
+check(count(/<body\b/gi, html) === 1 && count(/<\/body>/gi, html) === 1, 'Expected exactly one body element.');
+
+const htmlEnd = html.toLowerCase().lastIndexOf('</html>');
+check(htmlEnd >= 0 && html.slice(htmlEnd + 7).trim() === '', 'No content may appear after </html>.');
+const headEnd = html.toLowerCase().indexOf('</head>');
+const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)];
+check(styles.every(style => style.index < headEnd), 'All stylesheet blocks must be in the document head.');
+for (const [i, match] of styles.entries()) {
+  const css = match[1].replace(/\/\*[\s\S]*?\*\//g, '');
+  let depth = 0, minDepth = 0;
+  for (const char of css) {
+    if (char === '{') depth++;
+    if (char === '}') { depth--; minDepth = Math.min(minDepth, depth); }
+  }
+  check(depth === 0 && minDepth === 0, 'Unbalanced CSS braces in style block ' + (i + 1) + '.');
+}
+
+const ids = [...html.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map(m => m[1]);
+const duplicatedIds = ids.filter((id, index) => ids.indexOf(id) !== index);
+check(duplicatedIds.length === 0, 'Duplicate IDs: ' + [...new Set(duplicatedIds)].join(', '));
+const idSet = new Set(ids);
+const anchors = [...html.matchAll(/\bhref\s*=\s*["']#([^"']*)["']/gi)].map(m => m[1]).filter(Boolean);
+const missingAnchors = [...new Set(anchors.filter(anchor => !idSet.has(anchor)))];
+check(missingAnchors.length === 0, 'Broken in-page anchors: ' + missingAnchors.join(', '));
+
+check(/id=["']categories["'][^>]*>/.test(html), 'The category filter target #categories is missing.');
+check(!/\.legacy-hero[^}]*#categories[^}]*display\s*:\s*none/i.test(html), '#categories must not be hidden with the legacy sections.');
+
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)];
+for (const [i, match] of scripts.entries()) {
+  try { new Function(match[1]); }
+  catch (error) { failures.push('JavaScript syntax error in inline script ' + (i + 1) + ': ' + error.message); }
+}
+
+const assetStrings = [...html.matchAll(/["']((?:\.\/)?(?:assets\/[^"'?#]+|favicon\.svg))["']/gi)].map(m => m[1]);
+const missingFiles = [...new Set(assetStrings)].filter(value => {
+  const clean = value.replace(/^\.\//, '');
+  const full = path.resolve(root, clean);
+  return !full.startsWith(root + path.sep) || !fs.existsSync(full) || !fs.statSync(full).isFile();
+});
+check(missingFiles.length === 0, 'Missing local asset files: ' + missingFiles.join(', '));
+check(assetStrings.filter(value => value.endsWith('.webp')).length >= 8, 'Expected eight local hoodie WebP references.');
+
+const report = {
+  htmlBytes: Buffer.byteLength(html),
+  inlineStyleBlocks: styles.length,
+  inlineScripts: scripts.length,
+  uniqueIds: idSet.size,
+  inPageAnchors: anchors.length,
+  localAssetReferences: [...new Set(assetStrings)],
+  javascriptSyntax: failures.filter(item => item.startsWith('JavaScript syntax error')).length ? 'failed' : 'passed'
+};
+if (failures.length) {
+  process.stderr.write(JSON.stringify({ report, failures }, null, 2) + '\n');
+  process.exit(1);
+}
+process.stdout.write(JSON.stringify({ report, status: 'passed' }, null, 2) + '\n');

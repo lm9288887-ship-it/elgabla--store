@@ -1,0 +1,13 @@
+{
+  "name": "elgabla-storefront-quality",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "audit": "node scripts/audit-site.cjs",
+    "test:e2e": "playwright test",
+    "test": "npm run audit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
