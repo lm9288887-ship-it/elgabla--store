@@ -1137,7 +1137,7 @@ document.getElementById("year").textContent=new Date().getFullYear();render();re
  const apply=theme=>{
   const dark=theme==='dark';
   root.dataset.theme=dark?'dark':'light';
-  button.innerHTML=dark?'☀ <span>الوضع العادي</span>':'☾ <span>الوضع الداكن</span>';
+  const iconNode=button.firstChild,labelNode=button.querySelector('span');if(iconNode)iconNode.textContent=dark?'☀ ':'☾ ';if(labelNode)labelNode.textContent=dark?'الوضع العادي':'الوضع الداكن';
   button.setAttribute('aria-label',dark?'تفعيل الوضع العادي':'تفعيل الوضع الداكن');
   button.setAttribute('aria-pressed',String(dark));
   button.dataset.state=dark?'dark':'light';
