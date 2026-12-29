@@ -51,7 +51,7 @@ check(/themeKey='elgablawy-theme-v4'/.test(html), 'The storefront must start wit
 check(/mix-blend-mode:normal!important/.test(html) && !/\.rack-product-image[^}]*filter:\s*invert/i.test(html), 'Hoodie images must not inherit inverse color filters.');
 check(/touch-action:pan-y pinch-zoom!important/.test(html), 'The horizontal rack must preserve native vertical touch and pinch gestures.');
 check(html.includes('if(hasMoved)suppressClickUntil=Date.now()+500'), 'A drag past the movement threshold must suppress the synthetic click that follows pointer release.');
-check(/searchInput\\.addEventListener\\(["']input["'],\\s*\\(\\)\\s*=>\\s*\\{\\s*render\\(\\)/.test(html) || html.includes('document.getElementById("search").addEventListener("input",render)'), 'The product search input must be connected to the catalogue renderer.');
+check(html.includes('searchInput.addEventListener("input",()=>{render();renderSearchResults()})') || html.includes('document.getElementById("search").addEventListener("input",render)'), 'The product search input must be connected to the catalogue renderer.');
 check(!/<link[^>]+href=["']https?:[^"']+\.css/i.test(html), 'No missing or remote external stylesheet dependency may be introduced.');
 check(html.includes('data-open-product') && html.includes('OVERSIZED SERIES'), 'Rack product metadata must stay compact and use the current product records.');
 check(/class="favorite film-save /.test(html) && /function toggleFavorite\(id,button\)/.test(html), 'Product favorites must use the film-peel save control and preserve the existing favorite state.');
