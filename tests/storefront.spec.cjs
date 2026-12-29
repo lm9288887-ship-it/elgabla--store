@@ -94,6 +94,20 @@ test('GitHub Pages routes, media, interactions, console/network and responsive l
   await page.locator('#categories [data-cat="all"]').click();
   await expect(page.locator('#products .product')).toHaveCount(4);
 
+  // Film-peel save button: peel on save, reverse on unsave, and keep the favorite state persisted.
+  const filmSave = page.locator('#products .film-save').first();
+  const savedProductId = Number(await filmSave.getAttribute('data-product-id'));
+  await expect(filmSave).toHaveAttribute('aria-pressed', 'false');
+  await filmSave.click();
+  await expect.poll(() => page.locator('#products .film-save').first().getAttribute('aria-pressed')).toBe('true');
+  await expect(page.locator('#products .film-save').first()).toHaveClass(/active/);
+  const savedFavorites = await page.evaluate(() => JSON.parse(localStorage.getItem('elgablawy-favorites') || '[]'));
+  expect(savedFavorites).toContain(savedProductId);
+  await page.locator('#products .film-save').first().click();
+  await expect.poll(() => page.locator('#products .film-save').first().getAttribute('aria-pressed')).toBe('false');
+  const unsavedFavorites = await page.evaluate(() => JSON.parse(localStorage.getItem('elgablawy-favorites') || '[]'));
+  expect(unsavedFavorites).not.toContain(savedProductId);
+
   // Header remains balanced and single-row at the requested mobile and desktop widths.
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: width===390?844:800 });

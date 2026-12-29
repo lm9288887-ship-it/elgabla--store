@@ -54,6 +54,9 @@ check(html.includes('if(hasMoved)suppressClickUntil=Date.now()+500'), 'A drag pa
 check(html.includes('document.getElementById("search").addEventListener("input",render)'), 'The product search input must be connected to the catalogue renderer.');
 check(!/<link[^>]+href=["']https?:[^"']+\.css/i.test(html), 'No missing or remote external stylesheet dependency may be introduced.');
 check(html.includes('data-open-product') && html.includes('OVERSIZED SERIES'), 'Rack product metadata must stay compact and use the current product records.');
+check(/class="favorite film-save /.test(html) && /function toggleFavorite\(id,button\)/.test(html), 'Product favorites must use the film-peel save control and preserve the existing favorite state.');
+check(html.includes('@keyframes filmPeel') && html.includes('@keyframes filmReturn') && html.includes('.film-save__tab'), 'The film-peel save interaction must include peel, return, and pull-tab treatments.');
+check(html.includes('aria-pressed="') && html.includes('prefers-reduced-motion:reduce'), 'The film-peel save control must remain accessible and respect reduced-motion preferences.');
 const notFoundHtml = fs.readFileSync(path.join(root, '404.html'), 'utf8');
 check(/<meta name="theme-color" content="#ffffff">/.test(notFoundHtml), 'The 404 theme-color must match the light default.');
 check(/data-return-home/.test(notFoundHtml) && /#collection-rack/.test(notFoundHtml), 'The 404 page must provide working home and collection links.');
